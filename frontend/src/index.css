@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme colors as "R G B" triplets (used by tailwind.config.js and the charts). */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: 236 235 231; /* #ECEBE7 around the frame */
+    --frame: 244 243 239; /* #F4F3EF app frame, menus, side panel */
+    --surface: 251 251 249; /* #FBFBF9 cards */
+    --surface-2: 241 240 235; /* wells and toolbars inside cards */
+    --field: 255 255 255; /* inputs and selects */
+    --border: 227 225 219; /* #E3E1DB */
+    --text: 31 31 31; /* #1F1F1F */
+    --muted: 107 107 107; /* #6B6B6B */
+    --on-ink: 255 255 255;
+    --accent: 59 111 214;
+    --accent-blue: 227 238 251; /* #E3EEFB KPI */
+    --accent-indigo: 236 235 250; /* #ECEBFA KPI */
+    --terminal: 28 28 28;
+    --terminal-text: 228 228 228; /* ETL log text (log stays dark in both themes) */
+    --overlay: 0 0 0 / 0.3;
+
+    --success: 22 140 72;
+    --danger: 205 50 50;
+    --info: 37 110 210;
+    --warning: 196 110 10;
+    --purple: 124 82 214;
+
+    /* chart series */
+    --chart-blue: 91 141 239; /* #5B8DEF */
+    --chart-purple: 167 139 250; /* #A78BFA */
+    --chart-teal: 45 212 191; /* #2DD4BF */
+    --chart-green: 74 222 128; /* #4ADE80 */
+    --chart-gray: 140 140 140;
+
+    --scrollbar: 0 0 0 / 0.15;
+    --scrollbar-hover: 0 0 0 / 0.3;
+    --focus: 59 111 214;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --bg: 17 17 17; /* #111111 */
+    --frame: 24 24 24; /* #181818 */
+    --surface: 34 34 34; /* #222222 */
+    --surface-2: 42 42 42;
+    --field: 28 28 28;
+    --border: 46 46 46; /* #2E2E2E */
+    --text: 237 237 237; /* #EDEDED */
+    --muted: 154 154 154; /* #9A9A9A */
+    --on-ink: 24 24 24;
+    --accent: 130 170 245;
+    --accent-blue: 31 42 56; /* #1F2A38 KPI */
+    --accent-indigo: 38 37 54; /* #262536 KPI */
+    --terminal: 12 12 12;
+    --terminal-text: 228 228 228;
+    --overlay: 0 0 0 / 0.55;
+
+    --success: 74 222 128;
+    --danger: 248 113 113;
+    --info: 110 160 245;
+    --warning: 245 170 70;
+    --purple: 180 155 250;
+
+    --chart-blue: 110 158 245;
+    --chart-purple: 167 139 250;
+    --chart-teal: 45 212 191;
+    --chart-green: 74 222 128;
+    --chart-gray: 150 150 150;
+
+    --scrollbar: 255 255 255 / 0.15;
+    --scrollbar-hover: 255 255 255 / 0.3;
+    --focus: 130 170 245;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-app font-sans text-label text-ink antialiased;
+    font-feature-settings: 'ss01' 1, 'cv01' 1;
+  }
+
+  /* Consistent keyboard focus ring for every control */
+  :focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+  }
+
+  /*
+   * Scrollbars (page, side panels, tables, cards): no arrows, transparent track, 6px round thumb
+   * that is almost invisible until the pointer is over the scrolling area.
+   * Chrome / Edge 121+ ignore ::-webkit-scrollbar as soon as scrollbar-width or scrollbar-color is set
+   * (and then draw the native bar with arrows), so the standard properties are given to Firefox only.
+   */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+    border: 0;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+  *:hover::-webkit-scrollbar-thumb {
+    background: rgb(var(--scrollbar));
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: rgb(var(--scrollbar-hover));
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    *:hover {
+      scrollbar-color: rgb(var(--scrollbar)) transparent;
+    }
+  }
+
+  /* Native date pickers follow the theme */
+  :root.dark input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-8 px-3 text-label transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-on-ink hover:bg-ink-80;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-ink-4;
+  }
+  .btn-outline {
+    @apply btn border-hair border-line bg-field hover:bg-ink-4;
+  }
+  /* square icon button (top bar, toolbars) */
+  .icon-btn {
+    @apply inline-flex size-7 items-center justify-center rounded-8 text-ink transition-colors hover:bg-ink-4 disabled:opacity-40;
+  }
+  .input {
+    @apply h-8 rounded-8 border-hair border-ink-10 bg-field px-2.5 text-label text-ink outline-none placeholder:text-ink-20 focus:border-ink-40;
+  }
+  .select {
+    @apply h-7 rounded-8 border-hair border-ink-10 bg-field px-2 text-xs text-ink outline-none focus:border-ink-40;
+  }
+  .kbd {
+    @apply inline-flex h-4 min-w-4 items-center justify-center rounded-4 border-hair border-current px-1 font-mono text-[10px] leading-none opacity-60;
+  }
+  /* card: surface + 1px border + 16px radius + 20px padding */
+  .card {
+    @apply rounded-16 border-hair border-line bg-surface p-card;
+  }
+  /* small rounded badge with a tinted background */
+  .badge {
+    @apply inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-80 px-2 text-xs font-semibold;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-8 bg-ink-10;
+  }
+  /* popover menus (row menu, user menu) */
+  .menu {
+    @apply z-40 min-w-40 animate-pop-in rounded-12 border-hair border-line bg-surface p-1 text-label shadow-pop;
+  }
+  .menu-item {
+    @apply flex h-8 w-full items-center gap-2 rounded-8 px-2 text-left hover:bg-ink-4 disabled:opacity-40;
+  }
+}
