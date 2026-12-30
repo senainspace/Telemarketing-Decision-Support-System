@@ -55,7 +55,8 @@ export default function DataPipeline() {
   });
 
   const checks = quality.data ?? [];
-  const failed = checks.filter((c) => c.status === 'FAIL').length;
+  const count = (status: string) => checks.filter((c) => c.status === status).length;
+  const waiting = checks.find((c) => c.status === 'WAIT')?.actual ?? 0;
   const busy = run.isPending || streaming;
 
   return (
@@ -90,7 +91,7 @@ export default function DataPipeline() {
 
       <Card
         title={t('pipeline.qualityTitle')}
-        right={quality.data && <span className="text-xs text-ink-40">{t('pipeline.qualitySummary', { pass: checks.length - failed, fail: failed })}</span>}
+        right={quality.data && <span className="text-xs text-ink-40">{t('pipeline.qualitySummary', { pass: count('PASS'), fail: count('FAIL') })}{waiting > 0 && ` · ${t('pipeline.qualityWaiting', { count: waiting })}`}</span>}
       >
         {quality.isLoading ? (
           <TableSkeleton rows={6} cols={4} />
@@ -104,7 +105,7 @@ export default function DataPipeline() {
                 <td className={numCell}>{fmtNum(c.actual)}</td>
                 <td className={`${numCell} text-ink-40`}>{fmtNum(c.expected)}</td>
                 <td className={cellClass}>
-                  <StatusLabel tone={c.status === 'PASS' ? 'success' : 'danger'}>{c.status}</StatusLabel>
+                  <StatusLabel tone={c.status === 'PASS' ? 'success' : c.status === 'WAIT' ? 'warning' : 'danger'}>{c.status}</StatusLabel>
                 </td>
               </tr>
             ))}

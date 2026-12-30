@@ -208,7 +208,7 @@ function Answer({ result }: { result: BiAskResponse }) {
                   key={j}
                   className={typeof v === "number" ? numCell : cellClass}
                 >
-                  {v === null ? "–" : typeof v === "number" ? fmtNum(v) : v}
+                  {v === null ? "–" : typeof v === "number" ? (/year/i.test(result.columns[j]) ? v : fmtNum(v)) : v}
                 </td>
               ))}
             </tr>

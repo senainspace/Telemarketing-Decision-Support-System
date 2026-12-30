@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { api, queryKeys } from '../api/client';
 import type { LeadListQuery } from '../api/types';
-import LeadFilters, { sortLeads, type FilterValues, type LeadSort } from '../components/LeadFilters';
+import LeadFilters, { LEAD_SORTS, pctToScore, sortLeads, type FilterValues, type LeadSort } from '../components/LeadFilters';
 import {
   Card,
   CheckCell,
@@ -40,7 +40,7 @@ export default function Callbacks() {
   const navigate = useNavigate();
   const { lead, showLead } = useLayout();
   const [filters, setFilters] = useState<FilterValues>({});
-  const [sort, setSort] = useState<LeadSort>('score_desc');
+  const [sort, setSort] = useState<LeadSort>('due');
   const list = useQuery({ queryKey: queryKeys.leadList(QUERY), queryFn: () => api.listLeads(QUERY), refetchInterval: 60_000 });
 
   const claim = useMutation({
@@ -60,15 +60,17 @@ export default function Callbacks() {
   // filters run on the loaded callbacks; due ones first unless another order is chosen
   const items = useMemo(() => {
     const q = filters.search?.trim().toLowerCase();
+    const min = pctToScore(filters.minPct) ?? 0;
+    const max = pctToScore(filters.maxPct) ?? 1;
     const rows = all.filter(
       (c) =>
         (!q || String(c.leadId).includes(q) || c.job.toLowerCase().includes(q)) &&
         (!filters.channel || c.recommendedChannel === filters.channel) &&
-        (!filters.ageGroup || c.ageGroup === filters.ageGroup),
+        (!filters.ageGroup || c.ageGroup === filters.ageGroup) &&
+        c.score >= min &&
+        c.score <= max,
     );
-    return sort === 'score_desc'
-      ? rows.sort((a, b) => new Date(a.nextActionAt ?? 0).getTime() - new Date(b.nextActionAt ?? 0).getTime())
-      : sortLeads(rows, sort);
+    return sortLeads(rows, sort);
   }, [all, filters, sort]);
   const paging = usePagination(items, 15);
   const selection = useSelection(paging.pageItems.map((c) => c.leadId));
@@ -86,6 +88,7 @@ export default function Callbacks() {
           value={filters}
           onChange={setFilters}
           sort={sort}
+          sorts={['due', ...LEAD_SORTS]}
           onSort={setSort}
           actions={
             selection.count > 0 && (

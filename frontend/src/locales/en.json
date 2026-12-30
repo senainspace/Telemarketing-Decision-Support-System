@@ -136,7 +136,7 @@
     "todaySales": "Sales today",
     "todayConversion": "Conversion today",
     "nextLead": "Next lead",
-    "nextHint": "The highest-scoring lead is locked to you; your due callbacks come first.",
+    "nextHint": "The highest-scoring lead is locked to you; leads assigned to you and your due callbacks come first.",
     "loadingNext": "Finding the next lead…",
     "emptyHint": "Leads with no answer come back after 2 hours; callbacks at their time.",
     "skipForNow": "Skip for now",
@@ -324,6 +324,7 @@
     "connecting": "Connecting to the warehouse…",
     "qualityTitle": "Data quality checks",
     "qualitySummary": "{{pass}} PASS · {{fail}} FAIL",
+    "qualityWaiting": "{{count}} waiting for the next run",
     "historyTitle": "Run history",
     "columns": {
       "check": "Check",
@@ -366,6 +367,7 @@
     "otherCalls": "Other calls",
     "skippedHint": "{{n}} skipped",
     "bulkDone": "{{count}} leads · {{what}}",
+    "bulkPartly": "{{count}} of {{total}} leads · {{what}}",
     "assignToName": "Assign to {{name}}"
   },
   "layout": {
@@ -408,6 +410,7 @@
     "openCard": "Open customer card",
     "loadedOf": "{{total}} in total",
     "sorts": {
+      "due": "Callback time",
       "score_desc": "Score: high to low",
       "score_asc": "Score: low to high",
       "lead": "Lead number",

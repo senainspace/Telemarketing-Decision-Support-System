@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, Unlock, UserPlus } from 'lucide-react';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api, queryKeys } from '../api/client';
 import type { LeadListQuery } from '../api/types';
-import LeadFilters, { LeadStatusText, pctToScore, sortLeads, type FilterValues, type LeadSort } from '../components/LeadFilters';
+import LeadFilters, { LeadStatusText, pctToScore, type FilterValues } from '../components/LeadFilters';
 import { AXIS, GRID, PALETTE, tooltipProps } from '../components/SimpleBarChart';
 import {
   BlockSkeleton,
@@ -42,7 +42,7 @@ export default function QueueMonitor() {
   const qc = useQueryClient();
   const { lead, showLead } = useLayout();
   const [filters, setFilters] = useState<FilterValues>({});
-  const [sort, setSort] = useState<LeadSort>('score_desc');
+  const [sort, setSort] = useState<LeadListQuery['sort']>('score_desc');
   const deferred = useDeferredValue(filters);
 
   const stats = useQuery({ queryKey: queryKeys.queueStats, queryFn: api.getQueueStats, refetchInterval: 15_000 });
@@ -57,21 +57,26 @@ export default function QueueMonitor() {
     minScore: pctToScore(deferred.minPct),
     maxScore: pctToScore(deferred.maxPct),
     search: deferred.search?.trim() || undefined,
+    sort,
   };
   const list = useQuery({ queryKey: queryKeys.leadList(query), queryFn: () => api.listLeads(query), placeholderData: (prev) => prev, refetchInterval: 15_000 });
-  const items = useMemo(() => sortLeads(list.data?.items ?? [], sort), [list.data, sort]);
+  const items = list.data?.items ?? [];
   const paging = usePagination(items, 25);
   const selection = useSelection(paging.pageItems.map((l) => l.leadId));
 
   const assign = useMutation({
     mutationFn: async ({ ids, agentId }: { ids: number[]; agentId: number | null }) => {
-      for (const id of ids) await api.assignLead(id, agentId);
-      return ids.length;
+      // one lead that cannot be assigned (e.g. already called) does not stop the others
+      const results = await Promise.allSettled(ids.map((id) => api.assignLead(id, agentId)));
+      const done = results.filter((r) => r.status === 'fulfilled').length;
+      const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+      if (done === 0 && failed) throw failed.reason;
+      return { done, total: ids.length };
     },
-    onSuccess: (n, { ids, agentId }) => {
+    onSuccess: ({ done, total }, { ids, agentId }) => {
       const name = agents.data?.find((a) => a.id === agentId)?.name ?? '';
       const what = agentId === null ? t('monitor.unlocked') : t('monitor.assigned', { name });
-      toast.success(n === 1 ? `#${ids[0]} · ${what}` : t('monitor.bulkDone', { count: n, what }));
+      toast.success(total === 1 ? `#${ids[0]} · ${what}` : done < total ? t('monitor.bulkPartly', { count: done, total, what }) : t('monitor.bulkDone', { count: done, what }));
       selection.clear();
       qc.invalidateQueries({ queryKey: ['calls'] });
     },
@@ -111,7 +116,7 @@ export default function QueueMonitor() {
           agents={agents.data}
           showStatus
           sort={sort}
-          onSort={setSort}
+          onSort={(s) => setSort(s as LeadListQuery['sort'])}
           actions={
             selection.count > 0 && (
               <>

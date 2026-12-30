@@ -139,7 +139,8 @@ export function LeadCard({
           })}
         </p>
       </div>
-      {lead.maxAttempts !== undefined && lead.attemptCount !== undefined && (
+      {/* no next attempt for a finished lead; callbacks can take more calls than the no-answer limit */}
+      {lead.maxAttempts !== undefined && lead.attemptCount !== undefined && lead.attemptCount < lead.maxAttempts && lead.status !== "called" && lead.status !== "skipped" && (
         <span className="rounded-80 bg-bg-2 px-2.5 py-1 text-xs tabular-nums text-ink-80">
           {t("queue.attempt", {
             n: lead.attemptCount + 1,
@@ -260,7 +261,7 @@ export function LeadCard({
         <Info label={t("card.ageGroup")} value={lead.profile.ageGroup} />
         <Info
           label={t("card.callsThisCampaign")}
-          value={String(lead.campaign.campaignContacts)}
+          value={String(lead.campaign.campaignContacts + (lead.attemptCount ?? 0))}
         />
         <Info
           label={t("card.previousCampaign")}
@@ -489,6 +490,7 @@ function OutcomeForm({
     setChannel(lead.recommendedChannel);
     setOutcome(null);
     setNote("");
+    setCallbackAt(defaultCallbackValue());
   }, [lead.leadId, lead.recommendedChannel]);
 
   const needsTime = outcome === "call_back";

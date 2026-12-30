@@ -17,14 +17,16 @@ export interface FilterValues {
   search?: string;
 }
 
-export type LeadSort = 'score_desc' | 'score_asc' | 'lead' | 'attempts' | 'last_call';
-export const LEAD_SORTS: LeadSort[] = ['score_desc', 'score_asc', 'lead', 'attempts', 'last_call'];
+export type LeadSort = 'due' | 'score_desc' | 'score_asc' | 'lead' | 'attempts' | 'last_call';
+export const LEAD_SORTS: Exclude<LeadSort, 'due'>[] = ['score_desc', 'score_asc', 'lead', 'attempts', 'last_call'];
 
-/** Client-side ordering of the loaded rows. */
+/** Client-side ordering, for lists that are loaded completely (callbacks). */
 export function sortLeads(items: LeadListItem[], sort: LeadSort) {
   const list = [...items];
   const time = (s?: string | null) => (s ? new Date(s).getTime() : 0);
   switch (sort) {
+    case 'due':
+      return list.sort((a, b) => time(a.nextActionAt) - time(b.nextActionAt));
     case 'score_asc':
       return list.sort((a, b) => a.score - b.score);
     case 'lead':
@@ -68,6 +70,7 @@ export default function LeadFilters({
   agents,
   showStatus = false,
   sort,
+  sorts = LEAD_SORTS,
   onSort,
   actions,
 }: {
@@ -76,6 +79,7 @@ export default function LeadFilters({
   agents?: AgentRef[];
   showStatus?: boolean;
   sort?: LeadSort;
+  sorts?: LeadSort[];
   onSort?: (s: LeadSort) => void;
   actions?: ReactNode;
 }) {
@@ -94,7 +98,7 @@ export default function LeadFilters({
         {sort && onSort && (
           <Popover label={t('table.sort')} trigger={<ArrowUpDown size={ICON.sm} strokeWidth={ICON.stroke} />} align="start" className="icon-btn size-9 bg-bg-2">
             {(close) =>
-              LEAD_SORTS.map((s) => (
+              sorts.map((s) => (
                 <button
                   key={s}
                   type="button"

@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Eye, Inbox } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, queryKeys } from '../api/client';
 import type { LeadDetail, LeadListItem, LeadListQuery } from '../api/types';
 import { LeadCard, isTyping } from '../components/CustomerCard';
-import LeadFilters, { pctToScore, sortLeads, type FilterValues, type LeadSort } from '../components/LeadFilters';
+import LeadFilters, { pctToScore, type FilterValues } from '../components/LeadFilters';
 import {
   Card,
   CheckCell,
@@ -97,6 +97,8 @@ function Workspace() {
       qc.setQueryData(queryKeys.currentLead, l);
       refreshLists();
     },
+    // the outcome of the open lead is saved already, so it must not stay on screen
+    onError: () => setLead(null),
   });
 
   const release = useMutation({
@@ -188,7 +190,7 @@ function LeadLists() {
   const { lead, showLead } = useLayout();
   const [tab, setTab] = useState<AgentTab>('to_call');
   const [filters, setFilters] = useState<FilterValues>({});
-  const [sort, setSort] = useState<LeadSort>('score_desc');
+  const [sort, setSort] = useState<LeadListQuery['sort']>();
   const deferred = useDeferredValue(filters);
 
   const query: LeadListQuery = {
@@ -198,9 +200,10 @@ function LeadLists() {
     minScore: pctToScore(deferred.minPct),
     maxScore: pctToScore(deferred.maxPct),
     search: deferred.search?.trim() || undefined,
+    sort,
   };
   const list = useQuery({ queryKey: queryKeys.leadList(query), queryFn: () => api.listLeads(query), placeholderData: (prev) => prev });
-  const items = useMemo(() => sortLeads(list.data?.items ?? [], sort), [list.data, sort]);
+  const items = list.data?.items ?? [];
   const paging = usePagination(items, 10);
   const selection = useSelection(paging.pageItems.map((l) => l.leadId));
 
@@ -233,8 +236,8 @@ function LeadLists() {
       <LeadFilters
         value={filters}
         onChange={setFilters}
-        sort={sort}
-        onSort={setSort}
+        sort={sort ?? (tab === 'called_today' ? 'last_call' : 'score_desc')}
+        onSort={(s) => setSort(s as LeadListQuery['sort'])}
         actions={
           selection.count > 0 && (
             <>
@@ -300,7 +303,8 @@ function LeadLists() {
 }
 
 function SkipReason(l: LeadListItem, stopRule: number, t: (k: string, o?: Record<string, unknown>) => string) {
+  const calls = l.campaignContacts + (l.attemptCount ?? 0);
+  if (calls >= stopRule) return t('queue.reason.stopRule', { n: calls });
   if ((l.attemptCount ?? 0) >= 3) return t('queue.reason.attempts', { n: l.attemptCount });
-  if (l.campaignContacts >= stopRule) return t('queue.reason.stopRule', { n: l.campaignContacts });
   return t('queue.reason.threshold');
 }

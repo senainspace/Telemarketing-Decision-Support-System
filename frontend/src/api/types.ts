@@ -53,7 +53,7 @@ export interface MySummary extends PeriodStats {
   name: string;
   period: 'today' | 'week';
   // relative change vs. the previous period up to the same time (0.1 = +10 %); null when it had no calls
-  trend: { calls: number; sales: number; conversionRate: number } | null;
+  trend: { calls: number | null; sales: number | null; conversionRate: number | null } | null; // null: nothing to compare with
   teamAverage: PeriodStats; // per agent, same period
   byChannel: (PeriodStats & { channel: Channel })[]; // this period
   history: CallHistoryItem[]; // last 100 calls, newest first
@@ -93,7 +93,7 @@ export interface LeadListItem {
   job: string;
   score: number; // propensity 0–1
   recommendedChannel: Channel;
-  campaignContacts: number; // calls already made in this campaign
+  campaignContacts: number; // calls in this campaign before the lead entered the queue
   previousOutcome: PreviousOutcome;
   status: LeadStatus;
   callbackAt: string | null; // set when status = callback
@@ -119,6 +119,7 @@ export interface LeadListQuery {
   maxScore?: number;
   agentId?: number;
   search?: string;
+  sort?: 'score_desc' | 'score_asc' | 'lead' | 'attempts' | 'last_call'; // the API sorts: it sends at most 500 rows
 }
 
 export interface AgentRef {
@@ -277,7 +278,7 @@ export interface QualityCheck {
   checkName: string;
   actual: number;
   expected: number;
-  status: 'PASS' | 'FAIL';
+  status: 'PASS' | 'FAIL' | 'WAIT'; // WAIT: finished calls the next ETL run will load
 }
 
 // ---------------------------------------------------------------------------
@@ -291,7 +292,7 @@ export interface Kpis {
   conversionRate: number; // 0–1
   appCalls: number; // rows with source = 'app'
   // relative change since before the last ETL run that loaded rows (0.1 = +10 %); null when there is none
-  trend: { totalCalls: number; sales: number; conversionRate: number; appCalls: number } | null;
+  trend: { totalCalls: number | null; sales: number | null; conversionRate: number | null; appCalls: number | null } | null;
 }
 
 // POST /api/bi/ask
