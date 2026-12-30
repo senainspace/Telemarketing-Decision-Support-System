@@ -1,4 +1,4 @@
-// DTOs shared with the ASP.NET Core API.
+// DTOs shared with the ASP.NET Core API (see docs/PROJE_PLANI.md, section 3.1).
 // Property names are camelCase, which is the default JSON casing in ASP.NET Core.
 
 export type Channel = 'cellular' | 'telephone';
@@ -313,6 +313,13 @@ export interface BiAskResponse {
     y: string[]; // numeric columns
   };
   summary: string;
+}
+
+// GET /api/planner — the campaign's leads in model order; sales[N-1] = buyers among the first N
+export interface Planner {
+  leads: number;
+  totalSales: number;
+  sales: number[];
 }
 
 // GET /api/bi/examples

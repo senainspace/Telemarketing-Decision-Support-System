@@ -28,6 +28,7 @@ import {
   Skeleton,
   StatusLabel,
   fmtDateTime,
+  fmtName,
   fmtPct,
 } from "./ui";
 
@@ -135,7 +136,7 @@ export function LeadCard({
         <p className="text-xs text-ink-40">
           {t("card.subtitle", {
             age: lead.profile.age,
-            job: lead.profile.job,
+            job: fmtName(lead.profile.job).toLowerCase(),
             marital: lead.profile.marital,
           })}
         </p>
@@ -258,7 +259,7 @@ export function LeadCard({
     <section>
       <PanelTitle>{t("card.profile")}</PanelTitle>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-        <Info label={t("card.education")} value={lead.profile.education} />
+        <Info label={t("card.education")} value={fmtName(lead.profile.education)} />
         <Info label={t("card.ageGroup")} value={lead.profile.ageGroup} />
         <Info
           label={t("card.callsThisCampaign")}
@@ -419,8 +420,8 @@ function FactorRow({ factor, max }: { factor: ScoreFactor; max: number }) {
   const { t } = useTranslation();
   const up = factor.contribution > 0;
   const label = t(`features.${factor.group}`, {
-    value: factor.value,
-    defaultValue: factor.label,
+    value: factor.value && fmtName(factor.value),
+    defaultValue: factor.value ? factor.label.replace(factor.value, fmtName(factor.value)) : factor.label,
   });
   const width = `${Math.max((Math.abs(factor.contribution) / max) * 100, 4)}%`;
   return (

@@ -1,4 +1,4 @@
-import { Activity, Gauge, LayoutDashboard, MessagesSquare, PhoneCall, PhoneForwarded, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { Activity, Gauge, LayoutDashboard, MessagesSquare, PhoneCall, PhoneForwarded, Target, Users, Workflow, type LucideIcon } from 'lucide-react';
 import type { Role } from '../api/types';
 
 export interface AppRoute {
@@ -17,6 +17,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: '/me', label: 'nav.me', icon: Activity, group: 'operations', roles: ['agent'] },
   { path: '/team', label: 'nav.team', icon: Users, group: 'operations', roles: ['manager', 'admin'] },
   { path: '/overview', label: 'nav.overview', icon: LayoutDashboard, group: 'analytics', roles: ['manager', 'admin'] },
+  { path: '/planner', label: 'nav.planner', icon: Target, group: 'analytics', roles: ['manager', 'admin'] },
   { path: '/bi', label: 'nav.bi', icon: MessagesSquare, group: 'analytics', roles: ['manager', 'admin'] },
   { path: '/pipeline', label: 'nav.pipeline', icon: Workflow, group: 'admin', roles: ['admin'] },
 ];

@@ -10,6 +10,14 @@ export const fmtPct = (v: number, digits = 0) => `${(v * 100).toFixed(digits)}%`
 /** Thousands separators; keeps up to 2 decimals unless a fixed number of digits is given. */
 export const fmtNum = (v: number, digits?: number) =>
   v.toLocaleString('en-US', digits === undefined ? { maximumFractionDigits: 2 } : { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const NAMES: Record<string, string> = {
+  'admin.': 'Admin',
+  'basic.4y': 'Basic, 4 years',
+  'basic.6y': 'Basic, 6 years',
+  'basic.9y': 'Basic, 9 years',
+};
+/** Source values as readable text: "university.degree" → "University degree". */
+export const fmtName = (v: string) => NAMES[v] ?? (v.charAt(0).toUpperCase() + v.slice(1)).replace(/\./g, ' ');
 export const fmtTrend = (v: number) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(2)}%`;
 export const fmtDateTime = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -100,7 +108,7 @@ export function KpiCard({
   hint?: ReactNode;
   variant?: 'blue' | 'indigo';
 }) {
-  const hasTrend = trend !== undefined && trend !== null;
+  const hasTrend = trend !== undefined && trend !== null && Math.abs(trend) >= 0.00005; // smaller would read +0.00%
   const Icon = hasTrend && trend < 0 ? ArrowDownRight : ArrowUpRight;
   return (
     <div className={`flex h-kpi min-w-0 flex-col justify-between rounded-16 border-hair border-line p-card ${variant === 'blue' ? 'bg-accent-blue' : 'bg-accent-indigo'}`}>

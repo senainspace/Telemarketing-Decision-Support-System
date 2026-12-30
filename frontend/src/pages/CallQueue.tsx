@@ -26,6 +26,7 @@ import {
   TextTabs,
   cellClass,
   fmtDateTime,
+  fmtName,
   fmtPct,
   numCell,
   rowClass,
@@ -263,7 +264,7 @@ function LeadLists() {
                 {l.previousOutcome === 'success' && <span className="badge ml-2 bg-accent-indigo font-regular">{t('queue.previousSuccess')}</span>}
               </td>
               <td className={numCell}>{l.age}</td>
-              <td className={cellClass}>{l.job}</td>
+              <td className={cellClass}>{fmtName(l.job)}</td>
               <td className={cellClass}>
                 <ScoreCell score={l.score} threshold={list.data?.threshold} />
               </td>

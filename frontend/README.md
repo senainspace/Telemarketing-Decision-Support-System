@@ -24,6 +24,7 @@ The session (token, id, name, role) is kept in `localStorage` by `src/auth/AuthC
 | `/me` | My Performance: today / this week vs. team average, channel conversion, last 100 calls | ✓ | | |
 | `/team` | Team Performance: per-agent calls, sales, conversion, callbacks, no-answer rate, average score | | ✓ | ✓ |
 | `/overview` | Overview: warehouse KPIs (source historical / app / all), year → quarter → month drill-down, breakdowns, top segments | | ✓ | ✓ |
+| `/planner` | Campaign Planner: how many leads are worth calling, from the value of a sale and the cost of a call; model order against random order | | ✓ | ✓ |
 | `/bi` | BI Assistant: questions answered with a table, a chart and the SQL | | ✓ | ✓ |
 | `/pipeline` | Data Pipeline: Run ETL with live log, data quality checks | | | ✓ |
 

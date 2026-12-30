@@ -11,6 +11,8 @@ Data warehouse, BI and web application project on the [UCI Bank Marketing](https
 |---|---|
 | ![Overview with yearly conversion](docs/screenshots/overview.webp) | ![Queue monitor for managers](docs/screenshots/queue-monitor.webp) |
 
+![Campaign planner: sales and profit by number of calls](docs/screenshots/campaign-planner.webp)
+
 People in the screenshots are made-up demo users.
 
 The warehouse feeds three things: Tableau dashboards for analysis, a **Call Center Assistant** that hands agents the next lead to call (with the recommended channel and a stop rule), and manager tools: a **BI Assistant** that answers plain-language questions with SQL, live reports and a queue monitor. Outcomes logged by agents flow back into the warehouse through an incremental ETL, so the loop closes:
@@ -31,7 +33,7 @@ CSV ──► Python ETL ──► PostgreSQL star schema (public) ──► Tab
                               ▲
                               │ REST / JSON
                          React web app
-       Call Queue · Callbacks · Queue Monitor · Overview · Team · BI Assistant · Data Pipeline
+       Call Queue · Callbacks · Queue Monitor · Overview · Planner · Team · BI Assistant · Data Pipeline
 ```
 
 ## Run the interface
@@ -74,6 +76,7 @@ React 18, ASP.NET Core 8 and PostgreSQL, with separate screens for each role.
 
 - **Agents** ask for the next lead and get the customer most likely to buy, with the purchase probability, the five factors behind it, the recommended channel and a warning after too many calls. Two agents never get the same lead.
 - **Managers** follow the queue, the team and the campaign live, and ask the **BI Assistant** questions in plain language. A language model turns the question into SQL, which is checked and run with read-only access.
+- The **Campaign Planner** shows managers how many leads are worth calling. It takes the value of a sale and the cost of a call, and compares the model’s order with a random order on the real results of the campaign.
 - **Admins** run the data pipeline and see its history and quality checks.
 - An **MCP server** lets AI assistants query the warehouse through the same checks: only validated, read-only SQL on an allowed list of tables and functions.
 

@@ -33,14 +33,14 @@ export default function TopBar() {
   const route = APP_ROUTES.find((r) => r.path === pathname);
 
   return (
-    <header className="flex h-header shrink-0 items-center justify-between gap-4 border-b-hair border-line px-page">
+    <header className="flex h-header shrink-0 items-center justify-between gap-4 border-b-hair border-line px-page max-md:gap-2 max-md:px-3">
       <div className="flex min-w-0 items-center gap-2">
         <button type="button" className="icon-btn" onClick={toggleSidebar} aria-label={t('layout.toggleMenu')} aria-pressed={sidebarOpen}>
           <PanelLeft size={ICON.md} strokeWidth={ICON.stroke} />
         </button>
         <nav className="ml-2 flex min-w-0 items-center gap-2 text-label" aria-label="Breadcrumb">
-          {route && <span className="text-ink-40">{t(`nav.group.${route.group}`)}</span>}
-          <span className="text-ink-20">/</span>
+          {route && <span className="text-ink-40 max-md:hidden">{t(`nav.group.${route.group}`)}</span>}
+          <span className="text-ink-20 max-md:hidden">/</span>
           <span className="truncate">{route ? t(route.label) : ''}</span>
         </nav>
       </div>
@@ -49,7 +49,7 @@ export default function TopBar() {
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="mr-2 flex h-8 w-52 items-center gap-2 rounded-8 border-hair border-line bg-field px-2.5 text-label text-ink-40 transition-colors hover:border-ink-20"
+          className="mr-2 flex h-8 w-52 max-lg:w-40 max-md:hidden items-center gap-2 rounded-8 border-hair border-line bg-field px-2.5 text-label text-ink-40 transition-colors hover:border-ink-20"
           aria-label={t('palette.open')}
         >
           <Search size={14} strokeWidth={ICON.stroke} />
@@ -87,7 +87,7 @@ export default function TopBar() {
           trigger={
             <>
               <Avatar name={user.name} />
-              <span className="leading-tight">
+              <span className="leading-tight max-md:hidden">
                 <span className="block text-label">{user.name}</span>
                 <span className="block text-xs text-ink-40">{t(`roles.${user.role}`)}</span>
               </span>

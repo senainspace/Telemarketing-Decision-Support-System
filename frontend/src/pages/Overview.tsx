@@ -23,6 +23,7 @@ import {
   TableFooter,
   TextTabs,
   cellClass,
+  fmtName,
   fmtNum,
   fmtPct,
   numCell,
@@ -218,7 +219,7 @@ export default function Overview() {
                             ? toRates(d.byPreviousOutcome, (key) => t(`card.poutcome.${key}`))
                             : side === 'age'
                               ? toRates(d.byAgeGroup, (key) => key)
-                              : toRates(d.byJob, (key) => key).sort((x, y) => y.value - x.value)
+                              : toRates(d.byJob, fmtName).sort((x, y) => y.value - x.value)
                       }
                       format={(v) => fmtPct(v, 1)}
                     />
@@ -325,7 +326,7 @@ function JobDonut({ rows }: { rows: Breakdown[] }) {
   const total = rows.reduce((s, r) => s + r.contacts, 0);
   const top = rows.slice(0, 4);
   const other = rows.slice(4).reduce((s, r) => s + r.contacts, 0);
-  const data = [...top.map((r) => ({ name: r.key, value: r.contacts })), ...(other ? [{ name: t('overview.otherJobs'), value: other }] : [])];
+  const data = [...top.map((r) => ({ name: fmtName(r.key), value: r.contacts })), ...(other ? [{ name: t('overview.otherJobs'), value: other }] : [])];
 
   return (
     <div className="flex h-[220px] items-center gap-6">
@@ -375,7 +376,7 @@ function TopSegments({ rows }: { rows?: OverviewData['topSegments'] }) {
           {paging.pageItems.map((s, i) => (
             <tr key={`${s.job}-${s.ageGroup}`} className={rowClass()}>
               <td className={`${cellClass} tabular-nums text-ink-40`}>{(paging.page - 1) * paging.pageSize + i + 1}</td>
-              <td className={`${cellClass} capitalize`}>{s.job}</td>
+              <td className={`${cellClass} capitalize`}>{fmtName(s.job)}</td>
               <td className={cellClass}>{s.ageGroup}</td>
               <td className={numCell}>{fmtNum(s.contacts)}</td>
               <td className={numCell}>{fmtNum(s.sales)}</td>

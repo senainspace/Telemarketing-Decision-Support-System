@@ -194,13 +194,13 @@ function Answer({ result }: { result: BiAskResponse }) {
   const hasRows = result.rows.length > 0;
 
   return (
-    <div className="flex max-w-full flex-col gap-3 rounded-12 bg-bg-2 p-4">
+    <div className="flex max-w-full flex-col gap-3 rounded-12 bg-bg-2 p-4 [&_th]:bg-transparent">
       <p className="text-sm">{result.summary}</p>
       {hasRows && <ResultChart result={result} />}
       {hasRows && (
         <Table
           head={result.columns.map((c, j) => ({
-            label: c,
+            label: c.replace(/_pct$/, ' (%)').replace(/_/g, ' '),
             num: typeof result.rows[0]?.[j] === "number",
           }))}
         >

@@ -10,6 +10,7 @@ const QueueMonitor = lazy(() => import('./pages/QueueMonitor'));
 const Callbacks = lazy(() => import('./pages/Callbacks'));
 const MyPerformance = lazy(() => import('./pages/MyPerformance'));
 const Overview = lazy(() => import('./pages/Overview'));
+const CampaignPlanner = lazy(() => import('./pages/CampaignPlanner'));
 const TeamPerformance = lazy(() => import('./pages/TeamPerformance'));
 const BiAssistant = lazy(() => import('./pages/BiAssistant'));
 const DataPipeline = lazy(() => import('./pages/DataPipeline'));
@@ -20,6 +21,7 @@ const PAGES: [string, ReactNode][] = [
   ['/callbacks', <Callbacks />],
   ['/me', <MyPerformance />],
   ['/overview', <Overview />],
+  ['/planner', <CampaignPlanner />],
   ['/team', <TeamPerformance />],
   ['/bi', <BiAssistant />],
   ['/pipeline', <DataPipeline />],

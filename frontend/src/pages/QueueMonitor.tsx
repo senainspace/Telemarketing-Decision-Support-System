@@ -26,6 +26,7 @@ import {
   TableSkeleton,
   cellClass,
   fmtDateTime,
+  fmtName,
   fmtNum,
   numCell,
   rowClass,
@@ -181,7 +182,7 @@ export default function QueueMonitor() {
                   <CheckCell checked={selection.has(l.leadId)} onChange={() => selection.toggle(l.leadId)} />
                   <td className={cellClass}>#{l.leadId}</td>
                   <td className={cellClass}>
-                    {l.job} <span className="text-ink-40">· {l.age}</span>
+                    {fmtName(l.job)} <span className="text-ink-40">· {l.age}</span>
                   </td>
                   <td className={cellClass}>
                     <ScoreCell score={l.score} threshold={list.data?.threshold} />

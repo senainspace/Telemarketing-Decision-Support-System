@@ -23,6 +23,7 @@ import {
   TableSkeleton,
   cellClass,
   fmtDateTime,
+  fmtName,
   numCell,
   rowClass,
   usePagination,
@@ -116,7 +117,7 @@ export default function Callbacks() {
                 <tr key={c.leadId} onClick={() => showLead(c.leadId)} className={rowClass({ selected: lead === c.leadId || selection.has(c.leadId), clickable: true })}>
                   <CheckCell checked={selection.has(c.leadId)} onChange={() => selection.toggle(c.leadId)} />
                   <td className={cellClass}>
-                    #{c.leadId} <span className="text-ink-40">· {c.age} · {c.job}</span>
+                    #{c.leadId} <span className="text-ink-40">· {c.age} · {fmtName(c.job)}</span>
                   </td>
                   <td className={`${cellClass} tabular-nums ${overdue ? 'text-status-danger' : ''}`}>{c.nextActionAt ? fmtDateTime(c.nextActionAt) : '–'}</td>
                   <td className={cellClass}>

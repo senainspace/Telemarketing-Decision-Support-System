@@ -20,6 +20,7 @@ import type {
   NotificationItem,
   Overview,
   OverviewFilters,
+  Planner,
   QualityCheck,
   QueueStats,
   Settings,
@@ -136,6 +137,9 @@ export const api = {
   // Warehouse overview
   getOverview: (filters: OverviewFilters = {}): Promise<Overview> => get(`/overview${query({ ...filters })}`),
 
+  // Campaign planner
+  getPlanner: (): Promise<Planner> => get('/planner'),
+
   // Data pipeline
   runEtl: (): Promise<EtlRun> => post('/etl/run'),
   getEtlRuns: (): Promise<EtlRun[]> => get('/etl/runs'),
@@ -161,6 +165,7 @@ export const queryKeys = {
   lead: (id: number) => ['calls', 'lead', id] as const,
   settings: ['settings'] as const,
   overview: (filters: OverviewFilters) => ['warehouse', 'overview', filters] as const,
+  planner: ['planner'] as const,
   etlRuns: ['etl', 'runs'] as const,
   quality: ['quality'] as const,
   kpis: ['warehouse', 'kpis'] as const,
