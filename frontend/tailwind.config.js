@@ -1,22 +1,23 @@
 /**
- * Shared design tokens (SnowUI dashboard style). Every page uses these values;
- * avoid one-off sizes and colors in components.
+ * Shared design tokens (same look as the Career Tool: near-black page, borderless rounded cards, one lime accent).
+ * Every page uses these values; avoid one-off sizes and colors in components.
  *
  * Colors are CSS variables (src/index.css) holding "R G B" triplets, so one class name works
  * in both themes and Tailwind opacity modifiers still apply (e.g. bg-ink/10).
  * The dark theme is switched with the `dark` class on <html> (see src/theme.tsx).
  *
- *   --bg         area around the app frame          → bg-app
- *   --frame      the app frame, menus, side panel   → bg-frame (also inputs on cards)
- *   --surface    cards                              → bg-surface, bg-bg
- *   --surface-2  wells and toolbars inside cards    → bg-bg-2
- *   --border     frame and column separators        → border-line
+ *   --bg         page                               → bg-app
+ *   --surface    cards, menu items                  → bg-surface, bg-bg
+ *   --surface-2  inner rows and wells inside cards  → bg-bg-2
+ *   --hover      hover of controls                  → bg-hover
+ *   --deep       panels that hold inputs            → bg-deep
+ *   --field      inputs and selects                 → bg-field
+ *   --border     faint outlines                     → border-line
  *   --text       main text                          → text-ink (+ ink-80/20/10/4 tints)
  *   --muted      secondary text                     → text-ink-40
- *   --on-ink     text on an inverted fill           → text-on-ink (primary buttons)
- *   --field      inputs and selects                 → bg-field
- *   --accent-*   KPI card fills (light blue / lilac, dark tones in the dark theme)
- *   --chart-*    chart series (blue, purple, teal, green, gray)
+ *   --lime       the accent as a FILL               → bg-lime + text-on-lime
+ *   --accent     the accent as text, line, outline  → text-accent (lime on dark, near-black on light)
+ *   --chart-1..5 chart series: lime, then neutral greys
  */
 
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
@@ -33,14 +34,15 @@ export default {
       },
       fontSize: {
         // captions, labels, table headers, trends
-        xs: ['12px', { lineHeight: '16px', letterSpacing: '0px' }],
+        xs: ['13px', { lineHeight: '18px' }],
         // body text, table cells, buttons, menu items
-        label: ['13px', { lineHeight: '18px', letterSpacing: '0px' }],
-        // section and card titles (semibold)
-        sm: ['14px', { lineHeight: '20px', letterSpacing: '0px' }],
-        // KPI numbers
-        kpi: ['22px', { lineHeight: '28px', letterSpacing: '-0.2px' }],
-        '2xl': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px' }],
+        label: ['15px', { lineHeight: '22px' }],
+        sm: ['15px', { lineHeight: '22px' }],
+        // card titles (semibold)
+        title: ['17px', { lineHeight: '24px', letterSpacing: '-0.02em' }],
+        // KPI numbers and page titles (medium)
+        kpi: ['32px', { lineHeight: '36px', letterSpacing: '-0.035em' }],
+        '2xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.035em' }],
       },
       fontWeight: {
         regular: '400',
@@ -51,13 +53,19 @@ export default {
           DEFAULT: v('text'),
           80: a('text', 0.8),
           40: v('muted'),
-          20: a('text', 0.28),
+          20: a('text', 0.45),
           10: a('text', 0.1),
           4: a('text', 0.05),
         },
         'on-ink': v('on-ink'),
         app: v('bg'),
-        frame: v('frame'),
+        deep: v('deep'),
+        hover: v('hover'),
+        lime: {
+          DEFAULT: v('lime'),
+          deep: v('lime-deep'), // hover
+        },
+        'on-lime': v('on-lime'),
         bg: {
           DEFAULT: v('surface'),
           2: v('surface-2'),
@@ -70,19 +78,17 @@ export default {
         terminal: {
           DEFAULT: v('terminal'), // ETL log background (dark in both themes)
           text: v('terminal-text'),
+          ok: v('terminal-ok'),
+          danger: v('terminal-danger'),
         },
-        accent: {
-          blue: v('accent-blue'),
-          indigo: v('accent-indigo'),
-          DEFAULT: v('accent'),
-        },
+        accent: v('accent'),
         field: v('field'), // inputs and selects
         chart: {
-          blue: v('chart-blue'),
-          purple: v('chart-purple'),
-          teal: v('chart-teal'),
-          green: v('chart-green'),
-          gray: v('chart-gray'),
+          1: v('chart-1'),
+          2: v('chart-2'),
+          3: v('chart-3'),
+          4: v('chart-4'),
+          5: v('chart-5'),
         },
         status: {
           success: v('success'),
@@ -100,22 +106,21 @@ export default {
         4: '4px',
         8: '8px',
         12: '12px',
-        16: '16px', // cards, KPI cards
-        20: '20px', // app frame
-        24: '24px',
-        80: '80px',
+        14: '14px', // inputs, notes, logo
+        18: '18px', // inner rows and wells
+        26: '26px', // cards, KPI cards
+        80: '80px', // pills: buttons, chips, menu items
       },
       spacing: {
         // menu and right panel widths are resizable: limits and defaults in src/layout/RightPanelContext.tsx
-        header: '56px', // top bar height
-        row: '40px', // table row height
+        header: '72px', // top bar height
+        row: '42px', // table row height
         page: '24px', // content padding
-        gap: '16px', // between cards
-        section: '20px', // between page sections
-        card: '20px', // card and KPI inner padding
-        kpi: '96px', // KPI card height
-        frame: '16px', // space around the app frame
-        'menu-item': '32px', // left menu item height
+        gap: '14px', // between cards
+        section: '14px', // between page sections
+        card: '22px', // card and KPI inner padding
+        kpi: '108px', // KPI card height
+        'menu-item': '40px', // left menu item height
       },
       borderWidth: {
         hair: '1px',

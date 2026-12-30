@@ -96,30 +96,26 @@ export default function BiAssistant() {
           label={t("bi.totalCalls")}
           value={k ? fmtNum(k.totalCalls) : undefined}
           trend={k?.trend?.totalCalls}
-          variant="blue"
         />
         <KpiCard
           label={t("bi.sales")}
           value={k ? fmtNum(k.sales) : undefined}
           trend={k?.trend?.sales}
-          variant="indigo"
         />
         <KpiCard
-          label={t("bi.conversion")}
+          label={t("bi.conversion")} highlight
           value={k ? fmtPct(k.conversionRate, 2) : undefined}
           trend={k?.trend?.conversionRate}
-          variant="blue"
         />
         <KpiCard
           label={t("bi.appCalls")}
           value={k ? fmtNum(k.appCalls) : undefined}
           trend={k?.trend?.appCalls}
-          variant="indigo"
         />
       </KpiRow>
       {kpis.error && (
         <p
-          className="-mt-2 rounded-8 bg-status-danger-bg px-3 py-2 text-xs text-status-danger"
+          className="rounded-14 bg-status-danger-bg px-3 py-2 text-xs text-status-danger"
           role="alert"
         >
           {t("bi.kpiError", {
@@ -135,7 +131,7 @@ export default function BiAssistant() {
             {messages.length === 0 && <EmptyState icon={MessageSquare}>{t("bi.empty")}</EmptyState>}
             {messages.map((m) => (
               <div key={m.id} className="flex flex-col gap-2">
-                <p className="max-w-[80%] self-end rounded-12 bg-ink px-3 py-2 text-label text-on-ink">{m.question}</p>
+                <p className="max-w-[80%] self-end rounded-18 bg-lime px-4 py-2.5 text-label text-on-lime">{m.question}</p>
                 {m.result ? <Answer result={m.result} /> : m.error ? <AskError error={m.error} /> : <Spinner label={t("bi.thinking")} />}
               </div>
             ))}
@@ -152,13 +148,13 @@ export default function BiAssistant() {
                 onClick={() => send(q)}
                 disabled={ask.isPending}
                 title={q}
-                className="h-7 max-w-full truncate rounded-80 border-hair border-line bg-field px-3 text-xs transition-colors hover:bg-ink-4 disabled:opacity-40"
+                className="h-8 max-w-full truncate rounded-80 bg-bg-2 px-3.5 text-xs text-ink-80 transition-colors hover:bg-hover hover:text-ink disabled:opacity-50"
               >
                 {q}
               </button>
             ))}
             {examples.data.length > EXAMPLES_SHOWN && (
-              <button type="button" className="h-7 rounded-80 px-2 text-xs text-ink-40 hover:text-ink" onClick={() => setShowAllExamples((v) => !v)}>
+              <button type="button" className="h-8 rounded-80 px-2 text-xs text-ink-40 hover:text-ink" onClick={() => setShowAllExamples((v) => !v)}>
                 {showAllExamples ? t("bi.fewerExamples") : `${t("bi.moreExamples")} (${examples.data.length - EXAMPLES_SHOWN})`}
               </button>
             )}
@@ -166,7 +162,7 @@ export default function BiAssistant() {
         )}
 
         <form
-          className="flex items-center gap-2 rounded-12 border-hair border-line bg-field p-1 pl-3"
+          className="flex items-center gap-2 rounded-80 border-hair border-line bg-field p-1.5 pl-5 focus-within:border-accent"
           onSubmit={(e) => {
             e.preventDefault();
             send(input);
@@ -179,7 +175,7 @@ export default function BiAssistant() {
             onChange={(e) => setInput(e.target.value)}
             aria-label={t("bi.question")}
           />
-          <button type="submit" className="btn-primary w-8 px-0" disabled={!input.trim() || ask.isPending} aria-label={t("bi.send")}>
+          <button type="submit" className="btn-primary w-9 px-0" disabled={!input.trim() || ask.isPending} aria-label={t("bi.send")}>
             <ArrowUp size={ICON.sm} strokeWidth={ICON.stroke} />
           </button>
         </form>
@@ -194,11 +190,12 @@ function Answer({ result }: { result: BiAskResponse }) {
   const hasRows = result.rows.length > 0;
 
   return (
-    <div className="flex max-w-full flex-col gap-3 rounded-12 bg-bg-2 p-4">
+    <div className="flex max-w-full flex-col gap-3 rounded-18 bg-bg-2 p-4">
       <p className="text-sm">{result.summary}</p>
       {hasRows && <ResultChart result={result} />}
       {hasRows && (
         <Table
+          headBg="bg-bg-2"
           head={result.columns.map((c, j) => ({
             label: c,
             num: typeof result.rows[0]?.[j] === "number",
@@ -222,7 +219,7 @@ function Answer({ result }: { result: BiAskResponse }) {
         <button
           type="button"
           onClick={() => setShowSql((s) => !s)}
-          className="btn-ghost h-6 px-2 text-xs text-ink-40"
+          className="btn-ghost h-8 px-3 text-xs text-ink-40"
           aria-expanded={showSql}
         >
           <Code2 size={ICON.sm} strokeWidth={ICON.stroke} />
@@ -234,7 +231,7 @@ function Answer({ result }: { result: BiAskResponse }) {
           />
         </button>
         {showSql && (
-          <pre className="mt-2 overflow-x-auto rounded-12 bg-ink-4 p-3 font-mono text-xs leading-5 text-ink-80">
+          <pre className="mt-2 overflow-x-auto rounded-14 bg-deep p-3 font-mono text-xs leading-5 text-ink-80">
             <code>{result.sql}</code>
           </pre>
         )}
@@ -250,7 +247,7 @@ function AskError({ error }: { error: unknown }) {
   const sql = error instanceof ApiError ? error.sql : undefined;
   return (
     <div
-      className="flex flex-col gap-2 rounded-12 bg-status-danger-bg p-4 text-xs text-status-danger"
+      className="flex flex-col gap-2 rounded-18 bg-status-danger-bg p-4 text-xs text-status-danger"
       role="alert"
     >
       <p>{error instanceof Error ? error.message : t("app.unexpectedError")}</p>
@@ -265,7 +262,7 @@ function AskError({ error }: { error: unknown }) {
             {showSql ? t("bi.hideSql") : t("bi.showGeneratedSql")}
           </button>
           {showSql && (
-            <pre className="mt-2 overflow-x-auto rounded-12 bg-frame p-3 font-mono text-xs leading-5 text-ink-80">
+            <pre className="mt-2 overflow-x-auto rounded-14 bg-deep p-3 font-mono text-xs leading-5 text-ink-80">
               {sql}
             </pre>
           )}

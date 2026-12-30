@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, Unlock, UserPlus } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api, queryKeys } from '../api/client';
 import type { LeadListQuery } from '../api/types';
 import LeadFilters, { LeadStatusText, pctToScore, sortLeads, type FilterValues, type LeadSort } from '../components/LeadFilters';
@@ -84,10 +84,10 @@ export default function QueueMonitor() {
     <Page fill>
       <div className="grid shrink-0 gap-gap lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <KpiRow cols={2}>
-          <KpiCard label={t('monitor.waiting')} value={s && fmtNum(s.waiting)} hint={s && t('monitor.skippedHint', { n: fmtNum(s.skipped) })} variant="blue" />
-          <KpiCard label={t('monitor.inProgress')} value={s && fmtNum(s.inProgress)} variant="indigo" />
-          <KpiCard label={t('monitor.calledToday')} value={s && fmtNum(s.calledToday)} variant="indigo" />
-          <KpiCard label={t('monitor.callbacksDue')} value={s && fmtNum(s.callbacksDue)} hint={s && t('monitor.scheduledCallbacks', { n: s.callbacksScheduled })} variant="blue" />
+          <KpiCard label={t('monitor.waiting')} highlight value={s && fmtNum(s.waiting)} hint={s && t('monitor.skippedHint', { n: fmtNum(s.skipped) })} />
+          <KpiCard label={t('monitor.inProgress')} value={s && fmtNum(s.inProgress)} />
+          <KpiCard label={t('monitor.calledToday')} value={s && fmtNum(s.calledToday)} />
+          <KpiCard label={t('monitor.callbacksDue')} value={s && fmtNum(s.callbacksDue)} hint={s && t('monitor.scheduledCallbacks', { n: s.callbacksScheduled })} />
         </KpiRow>
 
         <Card
@@ -95,7 +95,7 @@ export default function QueueMonitor() {
           right={
             <span className="flex items-center gap-3">
               <LegendItem color={PALETTE[0]} label={t('columns.sales')} />
-              <LegendItem color="rgb(var(--chart-blue) / 0.35)" label={t('monitor.otherCalls')} />
+              <LegendItem color={PALETTE[3]} label={t('monitor.otherCalls')} />
             </span>
           }
         >
@@ -119,7 +119,7 @@ export default function QueueMonitor() {
                 <Popover
                   label={t('monitor.assignTo')}
                   align="start"
-                  className="btn-ghost h-7 px-2 text-xs"
+                  className="btn-ghost h-8 px-3 text-xs"
                   trigger={
                     <>
                       <UserPlus size={14} strokeWidth={ICON.stroke} /> {t('monitor.assignTo')}
@@ -143,7 +143,7 @@ export default function QueueMonitor() {
                     ))
                   }
                 </Popover>
-                <button type="button" className="btn-ghost h-7 px-2 text-xs" onClick={() => assign.mutate({ ids: selectedIds, agentId: null })} disabled={assign.isPending}>
+                <button type="button" className="btn-ghost h-8 px-3 text-xs" onClick={() => assign.mutate({ ids: selectedIds, agentId: null })} disabled={assign.isPending}>
                   <Unlock size={14} strokeWidth={ICON.stroke} /> {t('monitor.unlock')}
                 </button>
               </>
@@ -222,7 +222,7 @@ export default function QueueMonitor() {
   );
 }
 
-/** Today's calls per agent as stacked rounded bars: sales (solid) and other calls (light), like "Projections vs Actuals". */
+/** Today's calls per agent as stacked rounded bars: sales (lime) and other calls (grey). */
 function CallsByAgent({ agents }: { agents: { agentId: number; name: string; calls: number; sales: number }[] }) {
   const { t } = useTranslation();
   const data = agents.map((a) => ({ name: a.name.split(' ')[0], sales: a.sales, other: Math.max(a.calls - a.sales, 0) }));
@@ -235,16 +235,8 @@ function CallsByAgent({ agents }: { agents: { agentId: number; name: string; cal
           <XAxis dataKey="name" tick={AXIS} axisLine={false} tickLine={false} />
           <YAxis tick={AXIS} axisLine={false} tickLine={false} allowDecimals={false} width={40} />
           <Tooltip {...tooltipProps} />
-          <Bar dataKey="sales" name={t('columns.sales')} stackId="a" maxBarSize={28} isAnimationActive={false}>
-            {data.map((_, i) => (
-              <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
-            ))}
-          </Bar>
-          <Bar dataKey="other" name={t('monitor.otherCalls')} stackId="a" radius={[8, 8, 0, 0]} maxBarSize={28} isAnimationActive={false}>
-            {data.map((_, i) => (
-              <Cell key={i} fill={PALETTE[i % PALETTE.length]} fillOpacity={0.35} />
-            ))}
-          </Bar>
+          <Bar dataKey="sales" name={t('columns.sales')} stackId="a" maxBarSize={28} isAnimationActive={false} fill={PALETTE[0]} />
+          <Bar dataKey="other" name={t('monitor.otherCalls')} stackId="a" radius={[8, 8, 0, 0]} maxBarSize={28} isAnimationActive={false} fill={PALETTE[3]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

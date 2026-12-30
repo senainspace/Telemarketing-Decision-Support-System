@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api, queryKeys } from '../api/client';
 import type { AgeGroup, Breakdown, Channel, DataSource, Overview as OverviewData } from '../api/types';
-import SimpleBarChart, { AXIS, GRID, PALETTE, SERIES, tooltipProps } from '../components/SimpleBarChart';
+import SimpleBarChart, { AXIS, DASHES, GRID, PALETTE, SERIES, tooltipProps } from '../components/SimpleBarChart';
 import {
   BarList,
   BlockSkeleton,
@@ -102,7 +102,7 @@ export default function Overview() {
             {filtered && (
               <button
                 type="button"
-                className="btn-ghost h-7 px-2 text-xs"
+                className="btn-ghost h-9 px-3 text-xs"
                 onClick={() => {
                   setChannel(undefined);
                   setAgeGroup(undefined);
@@ -125,13 +125,13 @@ export default function Overview() {
       ) : (
         <>
           <KpiRow>
-            <KpiCard label={t('overview.calls')} value={k && fmtNum(k.totalCalls)} variant="blue" />
-            <KpiCard label={t('overview.subscriptions')} value={k && fmtNum(k.sales)} variant="indigo" />
-            <KpiCard label={t('overview.conversion')} value={k && fmtPct(k.conversionRate, 2)} variant="blue" />
-            <KpiCard label={t('overview.callsPerSale')} value={k && (k.sales ? fmtNum(k.callsPerSale, 1) : '–')} variant="indigo" />
+            <KpiCard label={t('overview.calls')} value={k && fmtNum(k.totalCalls)} />
+            <KpiCard label={t('overview.subscriptions')} value={k && fmtNum(k.sales)} />
+            <KpiCard label={t('overview.conversion')} highlight value={k && fmtPct(k.conversionRate, 2)} />
+            <KpiCard label={t('overview.callsPerSale')} value={k && (k.sales ? fmtNum(k.callsPerSale, 1) : '–')} />
           </KpiRow>
 
-          <div className="grid gap-gap lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="grid gap-gap lg:grid-cols-[minmax(0,1fr)_388px]">
             {/* Drill-down: years → quarters → months */}
             <Card
               title={
@@ -180,7 +180,7 @@ export default function Overview() {
                   format={fmtMetric}
                   axisFormat={(v) => (metric === 'conversion' ? fmtPct(v) : fmtNum(v))}
                   height={240}
-                  colorful
+                  emphasizeMax
                   onSelect={
                     d.level === 'month'
                       ? undefined
@@ -236,7 +236,7 @@ export default function Overview() {
               ) : empty ? (
                 <NoCalls />
               ) : (
-                <SimpleBarChart data={toRates(d.byAgeGroup, (key) => key)} valueLabel={t('overview.conversion')} format={(v) => fmtPct(v, 1)} axisFormat={(v) => fmtPct(v)} colorful />
+                <SimpleBarChart data={toRates(d.byAgeGroup, (key) => key)} valueLabel={t('overview.conversion')} format={(v) => fmtPct(v, 1)} axisFormat={(v) => fmtPct(v)} emphasizeMax />
               )}
             </Card>
           </div>
@@ -256,7 +256,7 @@ function NoCalls() {
   return <p className="py-10 text-center text-xs text-ink-40">{t('app.noCallsYet')}</p>;
 }
 
-/** Conversion by calendar month, one line per year (the first solid, the others dashed). */
+/** Conversion by calendar month, one line per year (the first solid, the others dashed differently). */
 function MonthlyByYear({ data, empty, monthLabel }: { data?: OverviewData; empty: boolean; monthLabel: (m: number) => string }) {
   const { t } = useTranslation();
   const years = useMemo(() => [...new Set((data?.periods ?? []).map((p) => p.year))].sort(), [data]);
@@ -279,7 +279,7 @@ function MonthlyByYear({ data, empty, monthLabel }: { data?: OverviewData; empty
       right={
         <span className="flex flex-wrap items-center gap-3">
           {years.map((y, i) => (
-            <LegendItem key={y} color={SERIES[i % SERIES.length]} label={y} shape="line" dashed={i > 0} />
+            <LegendItem key={y} color={SERIES[i % SERIES.length]} label={y} shape="line" dash={DASHES[i % SERIES.length]} />
           ))}
         </span>
       }
@@ -304,7 +304,7 @@ function MonthlyByYear({ data, empty, monthLabel }: { data?: OverviewData; empty
                   name={String(y)}
                   stroke={SERIES[i % SERIES.length]}
                   strokeWidth={2}
-                  strokeDasharray={i === 0 ? undefined : '5 5'}
+                  strokeDasharray={DASHES[i % SERIES.length]}
                   dot={{ r: 2 }}
                   activeDot={{ r: 4 }}
                   connectNulls

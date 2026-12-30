@@ -9,7 +9,7 @@ import { PANEL_SIZE, SIDEBAR_SIZE, useLayout } from './RightPanelContext';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 
-/** The app frame: rounded panel on the outer background with menu | content | right panel. */
+/** The app frame: menu | content | right panel, side by side on the page background. */
 export default function AppLayout() {
   const { pathname } = useLocation();
   const { t } = useTranslation();
@@ -22,8 +22,8 @@ export default function AppLayout() {
   }, [pathname, showLead]);
 
   return (
-    <div className="h-full bg-app p-frame">
-      <div className="flex h-full overflow-hidden rounded-20 border-hair border-line bg-frame">
+    <div className="h-full bg-app">
+      <div className="flex h-full overflow-hidden">
         {sidebarOpen && (
           <div className="relative flex shrink-0" style={{ width: sidebarWidth }}>
             <Sidebar />
@@ -41,7 +41,7 @@ export default function AppLayout() {
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar />
-          <main className="min-h-0 flex-1 overflow-y-auto p-page">
+          <main className="min-h-0 flex-1 overflow-y-auto px-page pb-page pt-1">
             <Suspense fallback={<Spinner />}>
               <Outlet />
             </Suspense>
@@ -49,11 +49,11 @@ export default function AppLayout() {
         </div>
         <div className="relative flex shrink-0">
           <aside
-            className={`overflow-hidden ${resizing ? '' : 'transition-[width] duration-200'} ${open ? 'border-l-hair border-line' : ''}`}
+            className={`overflow-hidden ${resizing ? '' : 'transition-[width] duration-200'}`}
             style={{ width: open ? panelWidth : 0 }}
             aria-hidden={!open}
           >
-            <div className="h-full overflow-y-auto p-3" style={{ width: panelWidth }}>
+            <div className="h-full overflow-y-auto pb-page pl-1 pr-4 pt-4" style={{ width: panelWidth }}>
               {open && <RightFeed />}
             </div>
           </aside>

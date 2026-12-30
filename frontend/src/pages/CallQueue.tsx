@@ -56,9 +56,9 @@ function AgentSummaryStrip() {
     <>
       <KpiRow>
         {/* trend vs. yesterday at the same time; hidden when there is nothing to compare with */}
-        <KpiCard label={t('queue.todayCalls')} value={data?.calls} trend={data?.trend?.calls} variant="blue" />
-        <KpiCard label={t('queue.todaySales')} value={data?.sales} trend={data?.trend?.sales} variant="indigo" />
-        <KpiCard label={t('queue.todayConversion')} value={data ? fmtPct(data.conversionRate, 1) : undefined} trend={data?.trend?.conversionRate} variant="blue" />
+        <KpiCard label={t('queue.todayCalls')} value={data?.calls} trend={data?.trend?.calls} />
+        <KpiCard label={t('queue.todaySales')} highlight value={data?.sales} trend={data?.trend?.sales} />
+        <KpiCard label={t('queue.todayConversion')} value={data ? fmtPct(data.conversionRate, 1) : undefined} trend={data?.trend?.conversionRate} />
       </KpiRow>
       {error && (
         <Card>
@@ -158,7 +158,7 @@ function Workspace() {
               strokeWidth={ICON.stroke}
               className="text-ink-40"
             />
-            <p className="text-sm font-semibold">{t("queue.empty")}</p>
+            <p className="text-title font-semibold">{t("queue.empty")}</p>
             <p className="max-w-md text-xs text-ink-40">
               {t("queue.emptyHint")}
             </p>
@@ -168,7 +168,7 @@ function Workspace() {
         )}
         <button
           type="button"
-          className="btn-primary h-10 px-6 text-sm"
+          className="btn-primary h-12 px-7"
           onClick={() => next.mutate()}
           disabled={busy}
         >
@@ -239,7 +239,7 @@ function LeadLists() {
           selection.count > 0 && (
             <>
               <span className="text-xs tabular-nums">{t('table.selected', { count: selection.count })}</span>
-              <button type="button" className="btn-ghost h-7 px-2 text-xs" onClick={selection.clear}>
+              <button type="button" className="btn-ghost h-8 px-3 text-xs" onClick={selection.clear}>
                 {t('table.clear')}
               </button>
             </>
@@ -257,7 +257,7 @@ function LeadLists() {
               <CheckCell checked={selection.has(l.leadId)} onChange={() => selection.toggle(l.leadId)} />
               <td className={cellClass}>
                 #{l.leadId}
-                {l.previousOutcome === 'success' && <span className="badge ml-2 bg-accent-indigo font-regular">{t('queue.previousSuccess')}</span>}
+                {l.previousOutcome === 'success' && <span className="badge ml-2 border-line text-ink-80">{t('queue.previousSuccess')}</span>}
               </td>
               <td className={numCell}>{l.age}</td>
               <td className={cellClass}>{l.job}</td>

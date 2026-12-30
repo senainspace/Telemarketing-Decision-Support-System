@@ -59,7 +59,7 @@ export default function CustomerCard({
       <div className="flex flex-col gap-3 pr-8">
         <Skeleton className="h-5 w-28" />
         <Skeleton className="h-3 w-44" />
-        <Skeleton className="h-24 w-full rounded-12" />
+        <Skeleton className="h-24 w-full rounded-18" />
         <Skeleton className="h-16 w-full" />
         <Skeleton className="h-32 w-full" />
       </div>
@@ -114,7 +114,6 @@ export function LeadCard({
   skipping?: boolean;
 }) {
   const { t } = useTranslation();
-  const callIt = lead.decision === "call";
   const maxEffect = Math.max(
     ...lead.factors.map((f) => Math.abs(f.contribution)),
     0.01,
@@ -129,7 +128,7 @@ export function LeadCard({
       className={`flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 ${wide ? "" : "pr-8"}`}
     >
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <h2 className="text-sm font-semibold">
+        <h2 className="text-title font-semibold">
           {t("card.lead", { id: lead.leadId })}
         </h2>
         <p className="text-xs text-ink-40">
@@ -141,7 +140,7 @@ export function LeadCard({
         </p>
       </div>
       {lead.maxAttempts !== undefined && lead.attemptCount !== undefined && (
-        <span className="rounded-80 bg-ink-4 px-2 py-0.5 text-xs tabular-nums text-ink-80">
+        <span className="rounded-80 bg-bg-2 px-2.5 py-1 text-xs tabular-nums text-ink-80">
           {t("queue.attempt", {
             n: lead.attemptCount + 1,
             max: lead.maxAttempts,
@@ -153,11 +152,11 @@ export function LeadCard({
 
   const score = (
     <div
-      className={`flex flex-col gap-1.5 rounded-12 p-3 ${callIt ? "bg-accent-blue" : "bg-bg-2"}`}
+      className="flex flex-col gap-2 rounded-18 bg-bg-2 p-4"
     >
       <p className="text-xs text-ink-80">{t("card.probability")}</p>
       <div className="flex items-center justify-between">
-        <p className="text-kpi font-semibold tabular-nums">
+        <p className="text-kpi font-medium tabular-nums">
           {fmtPct(lead.score)}
         </p>
         <LeadStatusLabel status={lead.status} decision={lead.decision} />
@@ -172,7 +171,7 @@ export function LeadCard({
   const alerts = (
     <>
       {lead.status === "callback" && lead.callbackAt && (
-        <div className="flex gap-2 rounded-8 bg-status-warning-bg px-3 py-2 text-xs">
+        <div className="flex gap-2 rounded-14 bg-status-warning-bg px-3.5 py-2.5 text-xs">
           <CalendarClock
             size={ICON.sm}
             strokeWidth={ICON.stroke}
@@ -190,7 +189,7 @@ export function LeadCard({
       )}
       {lead.stopRule.triggered && (
         <div
-          className="flex gap-2 rounded-8 bg-status-danger-bg px-3 py-2 text-xs text-status-danger"
+          className="flex gap-2 rounded-14 bg-status-danger-bg px-3.5 py-2.5 text-xs text-status-danger"
           role="alert"
         >
           <AlertTriangle
@@ -219,9 +218,9 @@ export function LeadCard({
         const best = ch === lead.recommendedChannel;
         const Icon = ch === "cellular" ? Smartphone : Phone;
         return (
-          <div key={ch} className="flex h-8 items-center gap-2 px-0.5">
+          <div key={ch} className="flex h-9 items-center gap-2.5">
             <span
-              className={`flex size-6 items-center justify-center rounded-8 ${best ? "bg-accent-indigo" : "bg-ink-4 text-ink-40"}`}
+              className={`flex size-7 items-center justify-center rounded-12 ${best ? "bg-lime text-on-lime" : "bg-bg-2 text-ink-40"}`}
             >
               <Icon size={ICON.sm} strokeWidth={ICON.stroke} />
             </span>
@@ -306,7 +305,7 @@ export function LeadCard({
           ).map((c) => (
             <li
               key={c.callId}
-              className="flex flex-col gap-0.5 rounded-8 bg-bg-2 px-2.5 py-1.5"
+              className="flex flex-col gap-0.5 rounded-14 bg-bg-2 px-3 py-2"
             >
               <span className="flex justify-between gap-2">
                 <span>{t(`card.outcomes.${c.outcome}`)}</span>
@@ -326,7 +325,7 @@ export function LeadCard({
     ) : null;
 
   const action = readOnly ? (
-    <div className="flex items-center gap-2 rounded-8 bg-bg-2 px-3 py-2 text-xs text-ink-40">
+    <div className="flex items-center gap-2 rounded-14 bg-bg-2 px-3.5 py-2.5 text-xs text-ink-40">
       <Eye size={ICON.sm} strokeWidth={ICON.stroke} /> {t("card.readOnly")}
     </div>
   ) : (
@@ -427,7 +426,7 @@ function FactorRow({ factor, max }: { factor: ScoreFactor; max: number }) {
       <span className="truncate text-label" title={label}>
         {label}
       </span>
-      <span className="h-1.5 w-full rounded-80 bg-ink-4" aria-hidden>
+      <span className="h-1.5 w-full rounded-80 bg-ink-10" aria-hidden>
         <span
           className={`block h-full rounded-80 ${up ? "bg-status-success" : "bg-status-danger"}`}
           style={{ width }}
@@ -536,7 +535,7 @@ function OutcomeForm({
 
   if (lead.status === "called" || lead.status === "skipped") {
     return (
-      <div className="flex items-center gap-2 rounded-8 bg-status-info-bg px-3 py-2 text-xs text-status-info">
+      <div className="flex items-center gap-2 rounded-14 bg-status-info-bg px-3.5 py-2.5 text-xs text-status-info">
         <CheckCircle2 size={ICON.sm} strokeWidth={ICON.stroke} />{" "}
         {t("card.alreadyCalled")}
       </div>
@@ -546,7 +545,7 @@ function OutcomeForm({
   return (
     <form
       ref={formRef}
-      className="flex flex-col gap-2.5 rounded-12 bg-bg-2 p-3"
+      className="flex flex-col gap-3 rounded-18 bg-deep p-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (outcome && (!needsTime || callbackAt)) save.mutate();
@@ -554,29 +553,29 @@ function OutcomeForm({
     >
       <p className="text-label font-semibold">{t("card.outcome")}</p>
 
-      <fieldset className="flex gap-1 rounded-8 bg-ink-4 p-0.5">
+      <fieldset className="flex gap-1 rounded-80 bg-field p-1">
         <legend className="sr-only">{t("filters.channel")}</legend>
         {CHANNELS.map((ch) => (
           <button
             key={ch}
             type="button"
             onClick={() => setChannel(ch)}
-            className={`h-7 flex-1 rounded-8 text-xs transition-colors ${channel === ch ? "bg-surface font-semibold text-ink shadow-sm" : "text-ink-40 hover:text-ink"}`}
+            className={`h-8 flex-1 rounded-80 text-xs transition-colors ${channel === ch ? "bg-lime font-semibold text-on-lime" : "text-ink-40 hover:text-ink"}`}
           >
             {t(`common.${ch}`)}
           </button>
         ))}
       </fieldset>
 
-      <fieldset className="grid grid-cols-2 gap-1">
+      <fieldset className="grid grid-cols-2 gap-1.5">
         <legend className="sr-only">{t("card.outcome")}</legend>
         {OUTCOMES.map((o, i) => (
           <label
             key={o}
-            className={`flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-8 border-hair px-2 text-label transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
+            className={`flex h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-80 border-hair px-2.5 text-xs font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
               outcome === o
-                ? "border-ink bg-ink text-on-ink"
-                : "border-line bg-surface hover:bg-ink-4"
+                ? "border-accent bg-lime text-on-lime"
+                : "border-line bg-surface hover:bg-hover"
             }`}
           >
             <input
@@ -615,11 +614,11 @@ function OutcomeForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder={t("card.notePlaceholder")}
-          className="input h-auto resize-none py-1.5 text-xs"
+          className="input h-auto resize-none py-2.5 text-xs"
         />
       </label>
 
-      <button type="submit" className="btn-primary h-9" disabled={!canSave}>
+      <button type="submit" className="btn-primary h-10" disabled={!canSave}>
         {save.isPending ? t("card.saving") : t("card.save")}
         {shortcuts && <kbd className="kbd">Enter</kbd>}
       </button>

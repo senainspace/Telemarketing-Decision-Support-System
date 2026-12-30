@@ -24,8 +24,8 @@ interface LayoutState {
 const LayoutContext = createContext<LayoutState | null>(null);
 
 /** Resizable columns: limits and default widths in px. */
-export const PANEL_SIZE = { min: 260, max: 640, default: 320 } as const;
-export const SIDEBAR_SIZE = { min: 180, max: 280, default: 200 } as const;
+export const PANEL_SIZE = { min: 280, max: 640, default: 340 } as const;
+export const SIDEBAR_SIZE = { min: 220, max: 320, default: 240 } as const;
 /** From this right-panel width the customer card uses two columns. */
 export const PANEL_TWO_COLUMNS = 480;
 

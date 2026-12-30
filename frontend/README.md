@@ -45,4 +45,4 @@ All UI text is in `src/locales/en.json` and used through `t()`. To add a languag
 
 ## Design tokens
 
-Colors are CSS variables in `src/index.css` (`:root` light, `.dark` dark) and Tailwind colors point to them (`tailwind.config.js`), together with the type scale, radii and spacing. The menu and the right panel are resizable; their limits are in `src/layout/RightPanelContext.tsx`.
+Colors are CSS variables in `src/index.css` (`:root` light, `.dark` dark; dark is the default) and Tailwind colors point to them (`tailwind.config.js`), together with the type scale, radii and spacing. The menu and the right panel are resizable; their limits are in `src/layout/RightPanelContext.tsx`.

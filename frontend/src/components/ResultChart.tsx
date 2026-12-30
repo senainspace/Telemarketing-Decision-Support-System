@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { BiAskResponse } from '../api/types';
-import { AXIS, GRID, PALETTE, SERIES, tooltipProps } from './SimpleBarChart';
+import { AXIS, DASHES, GRID, PALETTE, SERIES, tooltipProps } from './SimpleBarChart';
 
 export default function ResultChart({ result }: { result: BiAskResponse }) {
   const { chart, columns, rows } = result;
@@ -32,7 +32,7 @@ export default function ResultChart({ result }: { result: BiAskResponse }) {
             <Tooltip {...tooltipProps} cursor={{ stroke: 'rgb(var(--text) / 0.2)' }} />
             {ys.length > 1 && legend}
             {ys.map((y, i) => (
-              <Line key={y} type="linear" dataKey={y} stroke={SERIES[i]} strokeWidth={2} strokeDasharray={i === 0 ? undefined : '4 4'} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+              <Line key={y} type="linear" dataKey={y} stroke={SERIES[i]} strokeWidth={2} strokeDasharray={DASHES[i]} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
             ))}
           </LineChart>
         ) : (

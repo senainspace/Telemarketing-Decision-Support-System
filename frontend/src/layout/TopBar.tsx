@@ -14,7 +14,7 @@ export function ThemeToggle() {
   const { theme, toggle } = useTheme();
   const dark = theme === 'dark';
   return (
-    <button type="button" onClick={toggle} className="icon-btn" aria-label={dark ? t('app.lightTheme') : t('app.darkTheme')} title={dark ? t('app.lightTheme') : t('app.darkTheme')}>
+    <button type="button" onClick={toggle} className="icon-btn-lg" aria-label={dark ? t('app.lightTheme') : t('app.darkTheme')} title={dark ? t('app.lightTheme') : t('app.darkTheme')}>
       {dark ? <Sun size={ICON.md} strokeWidth={ICON.stroke} /> : <Moon size={ICON.md} strokeWidth={ICON.stroke} />}
     </button>
   );
@@ -33,23 +33,23 @@ export default function TopBar() {
   const route = APP_ROUTES.find((r) => r.path === pathname);
 
   return (
-    <header className="flex h-header shrink-0 items-center justify-between gap-4 border-b-hair border-line px-page">
+    <header className="flex h-header shrink-0 items-center justify-between gap-4 px-page">
       <div className="flex min-w-0 items-center gap-2">
-        <button type="button" className="icon-btn" onClick={toggleSidebar} aria-label={t('layout.toggleMenu')} aria-pressed={sidebarOpen}>
+        <button type="button" className="icon-btn-lg" onClick={toggleSidebar} aria-label={t('layout.toggleMenu')} aria-pressed={sidebarOpen}>
           <PanelLeft size={ICON.md} strokeWidth={ICON.stroke} />
         </button>
         <nav className="ml-2 flex min-w-0 items-center gap-2 text-label" aria-label="Breadcrumb">
           {route && <span className="text-ink-40">{t(`nav.group.${route.group}`)}</span>}
           <span className="text-ink-20">/</span>
-          <span className="truncate">{route ? t(route.label) : ''}</span>
+          <span className="truncate font-medium">{route ? t(route.label) : ''}</span>
         </nav>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="mr-2 flex h-8 w-52 items-center gap-2 rounded-8 border-hair border-line bg-field px-2.5 text-label text-ink-40 transition-colors hover:border-ink-20"
+          className="flex h-10 w-56 items-center gap-2 rounded-80 bg-surface px-4 text-label text-ink-40 transition-colors hover:bg-hover"
           aria-label={t('palette.open')}
         >
           <Search size={14} strokeWidth={ICON.stroke} />
@@ -61,7 +61,7 @@ export default function TopBar() {
 
         <button
           type="button"
-          className="icon-btn relative"
+          className="icon-btn-lg relative"
           onClick={() => {
             showLead(null);
             setOpen(true);
@@ -77,19 +77,19 @@ export default function TopBar() {
           )}
         </button>
 
-        <button type="button" onClick={toggle} className={`icon-btn ${open ? '' : 'text-ink-40'}`} aria-label={open ? t('app.closePanel') : t('app.openPanel')} aria-pressed={open}>
+        <button type="button" onClick={toggle} className={`icon-btn-lg ${open ? '' : 'text-ink-40'}`} aria-label={open ? t('app.closePanel') : t('app.openPanel')} aria-pressed={open}>
           <PanelRight size={ICON.md} strokeWidth={ICON.stroke} />
         </button>
 
         <Popover
           label={t('layout.userMenu')}
-          className="ml-2 flex items-center gap-2 rounded-8 py-1 pl-1 pr-2 text-left transition-colors hover:bg-ink-4"
+          className="flex h-10 items-center gap-2 whitespace-nowrap rounded-80 bg-surface pl-1 pr-4 text-left transition-colors hover:bg-hover"
           trigger={
             <>
               <Avatar name={user.name} />
-              <span className="leading-tight">
-                <span className="block text-label">{user.name}</span>
-                <span className="block text-xs text-ink-40">{t(`roles.${user.role}`)}</span>
+              <span className="flex items-baseline gap-2">
+                <span className="text-label font-medium">{user.name}</span>
+                <span className="text-xs text-ink-40">{t(`roles.${user.role}`)}</span>
               </span>
             </>
           }
