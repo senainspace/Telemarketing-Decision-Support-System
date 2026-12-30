@@ -6,14 +6,16 @@
     <!-- the page has its own light and dark theme: browsers must not darken it automatically -->
     <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
     <title>Telemarketing DSS</title>
     <script>
-      // apply the saved theme before the first paint (dark unless light was chosen)
-      var t = null;
+      // apply the saved or system theme before the first paint
       try {
-        t = localStorage.getItem('theme');
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
       } catch (e) {}
-      if (t !== 'light') document.documentElement.classList.add('dark');
     </script>
   </head>
   <body>

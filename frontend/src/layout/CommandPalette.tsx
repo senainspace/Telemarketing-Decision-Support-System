@@ -87,7 +87,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label={t('palette.open')}
-        className="w-full max-w-lg animate-pop-in overflow-hidden rounded-26 border-hair border-line bg-surface shadow-pop"
+        className="w-full max-w-lg animate-pop-in overflow-hidden rounded-16 border-hair border-line bg-frame shadow-pop"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
           if (e.key === 'Escape') onClose();
@@ -103,7 +103,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           }
         }}
       >
-        <label className="flex h-14 items-center gap-2.5 border-b-hair border-line px-5">
+        <label className="flex h-12 items-center gap-2 border-b-hair border-line px-4">
           <Search size={ICON.sm} strokeWidth={ICON.stroke} className="text-ink-40" />
           <input
             ref={inputRef}
@@ -116,17 +116,17 @@ function Palette({ onClose }: { onClose: () => void }) {
           <kbd className="kbd">Esc</kbd>
         </label>
         <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
-          {pageCount > 0 && <li className="px-3 pb-1 pt-1 text-xs text-ink-40">{t('palette.pages')}</li>}
+          {pageCount > 0 && <li className="px-2 pb-1 pt-1 text-xs text-ink-40">{t('palette.pages')}</li>}
           {items.map((item, i) => (
             <li key={item.id}>
-              {i === pageCount && <p className="px-3 pb-1 pt-3 text-xs text-ink-40">{t('palette.leads')}</p>}
+              {i === pageCount && <p className="px-2 pb-1 pt-3 text-xs text-ink-40">{t('palette.leads')}</p>}
               <button
                 type="button"
                 role="option"
                 aria-selected={i === active}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => run(item)}
-                className={`flex h-10 w-full items-center gap-2.5 rounded-14 px-3 text-left text-label ${i === active ? 'bg-bg-2' : ''}`}
+                className={`flex h-9 w-full items-center gap-2 rounded-8 px-2 text-left text-label ${i === active ? 'bg-ink-4' : ''}`}
               >
                 <item.icon size={14} strokeWidth={ICON.stroke} className="text-ink-40" />
                 <span className="flex-1 truncate">{item.label}</span>

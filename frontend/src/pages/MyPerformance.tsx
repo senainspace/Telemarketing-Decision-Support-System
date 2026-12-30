@@ -50,7 +50,7 @@ export default function MyPerformance() {
   return (
     <Page fill>
       <div className="flex shrink-0 items-center justify-between">
-        <h1 className="text-2xl font-medium">{t('me.title', { name: s?.name ?? user.name })}</h1>
+        <h1 className="text-sm font-semibold">{t('me.title', { name: s?.name ?? user.name })}</h1>
         <Segmented<Period>
           value={period}
           onChange={setPeriod}
@@ -68,17 +68,18 @@ export default function MyPerformance() {
       ) : (
         <>
           <KpiRow>
-            <KpiCard label={t('me.calls')} value={s && fmtNum(s.calls)} trend={s?.trend?.calls} hint={s && t('me.teamAvg', { value: fmtNum(s.teamAverage.calls, 1) })} />
-            <KpiCard label={t('me.sales')} highlight value={s && fmtNum(s.sales)} trend={s?.trend?.sales} hint={s && t('me.teamAvg', { value: fmtNum(s.teamAverage.sales, 1) })} />
+            <KpiCard label={t('me.calls')} value={s && fmtNum(s.calls)} trend={s?.trend?.calls} hint={s && t('me.teamAvg', { value: fmtNum(s.teamAverage.calls, 1) })} variant="blue" />
+            <KpiCard label={t('me.sales')} value={s && fmtNum(s.sales)} trend={s?.trend?.sales} hint={s && t('me.teamAvg', { value: fmtNum(s.teamAverage.sales, 1) })} variant="indigo" />
             <KpiCard
               label={t('me.conversion')}
               value={s && fmtPct(s.conversionRate, 1)}
               trend={s?.trend?.conversionRate}
               hint={s && t('me.teamAvg', { value: fmtPct(s.teamAverage.conversionRate, 1) })}
+              variant="blue"
             />
           </KpiRow>
           {s && (
-            <p className="px-1 text-xs text-ink-40">
+            <p className="-mt-3 text-xs text-ink-40">
               {s.trend ? vsLabel : t('me.noComparison')} · {t('me.teamAvgHint')}
             </p>
           )}
@@ -100,7 +101,7 @@ export default function MyPerformance() {
                     }))}
                     valueLabel={t('me.conversion')}
                     format={(v) => fmtPct(v)}
-                    emphasizeMax
+                    colorful
                   />
                   <dl className="grid grid-cols-2 gap-3 text-xs">
                     {s.byChannel.map((c) => (

@@ -58,7 +58,7 @@ export function Toaster() {
         const Icon = t.tone === 'error' ? AlertCircle : CheckCircle2;
         const color = t.tone === 'error' ? 'text-status-danger' : t.tone === 'success' ? 'text-status-success' : 'text-accent';
         return (
-          <div key={t.id} className="pointer-events-auto flex animate-toast-in items-start gap-2 rounded-18 border-hair border-line bg-bg-2 px-4 py-3 text-label shadow-toast">
+          <div key={t.id} className="pointer-events-auto flex animate-toast-in items-start gap-2 rounded-12 border-hair border-line bg-frame px-3 py-2.5 text-label shadow-toast">
             <Icon size={ICON.sm} strokeWidth={ICON.stroke} className={`mt-px shrink-0 ${color}`} />
             <p className="flex-1 break-words">{t.message}</p>
             <button type="button" onClick={() => dismiss(t.id)} className="shrink-0 rounded-4 text-ink-40 hover:text-ink" aria-label="Dismiss">

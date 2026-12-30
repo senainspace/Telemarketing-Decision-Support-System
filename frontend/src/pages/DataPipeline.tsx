@@ -70,15 +70,15 @@ export default function DataPipeline() {
           }
         >
 
-        <div ref={logRef} className="h-48 overflow-y-auto rounded-18 bg-terminal p-4 font-mono text-xs leading-5 text-terminal-text" role="log" aria-live="polite">
+        <div ref={logRef} className="h-48 overflow-y-auto rounded-12 bg-terminal p-4 font-mono text-xs leading-5 text-terminal-text/80" role="log" aria-live="polite">
           {lines.length === 0 ? (
-            <p className="text-terminal-text/70">{t('pipeline.logEmpty')}</p>
+            <p className="text-terminal-text/40">{t('pipeline.logEmpty')}</p>
           ) : (
             lines.map((l, i) => (
               <p
                 key={i}
                 className={
-                  l.startsWith('ERROR') ? 'text-terminal-danger' : l.startsWith('Loaded') ? 'font-semibold text-terminal-ok' : l.includes('COMMIT') ? 'text-terminal-ok' : ''
+                  l.startsWith('ERROR') ? 'text-status-danger' : l.startsWith('Loaded') ? 'font-semibold text-chart-green' : l.includes('COMMIT') ? 'text-chart-green' : ''
                 }
               >
                 {l}
@@ -114,14 +114,14 @@ export default function DataPipeline() {
       </Card>
 
       <Card title={t('pipeline.settingsTitle')}>
-        <dl className="grid grid-cols-2 gap-x-10 gap-y-4 text-sm sm:grid-cols-[auto_auto_1fr]">
+        <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-[auto_auto_1fr]">
           <div>
             <dt className="text-xs text-ink-40">{t('pipeline.threshold')}</dt>
-            <dd className="text-kpi font-medium tabular-nums">{settings.data ? settings.data.threshold.toFixed(2) : <Skeleton className="mt-1 h-6 w-12" />}</dd>
+            <dd className="text-kpi font-semibold tabular-nums">{settings.data ? settings.data.threshold.toFixed(2) : <Skeleton className="mt-1 h-6 w-12" />}</dd>
           </div>
           <div>
             <dt className="text-xs text-ink-40">{t('pipeline.stopRule')}</dt>
-            <dd className="text-kpi font-medium tabular-nums">{settings.data ? settings.data.stopRuleCalls : <Skeleton className="mt-1 h-6 w-8" />}</dd>
+            <dd className="text-kpi font-semibold tabular-nums">{settings.data ? settings.data.stopRuleCalls : <Skeleton className="mt-1 h-6 w-8" />}</dd>
           </div>
           <p className="col-span-2 self-center text-xs text-ink-80 sm:col-span-1">{t('pipeline.thresholdNote')}</p>
         </dl>

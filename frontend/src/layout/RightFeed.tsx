@@ -43,8 +43,8 @@ export default function RightFeed() {
 
   if (lead !== null)
     return (
-      <div className="flex flex-col gap-3 rounded-26 bg-surface p-4">
-        <button type="button" className="btn-ghost -ml-1 h-8 self-start px-3 text-xs text-ink-40" onClick={() => showLead(null)}>
+      <div className="flex flex-col gap-3">
+        <button type="button" className="btn-ghost -ml-2 self-start px-2 text-xs text-ink-40" onClick={() => showLead(null)}>
           <ArrowLeft size={14} strokeWidth={ICON.stroke} /> {t('feed.back')}
         </button>
         <CustomerCard leadId={lead} readOnly twoColumn={panelWidth > PANEL_TWO_COLUMNS} />
@@ -94,7 +94,7 @@ function Notifications() {
   };
 
   return (
-    <section id="notifications" className="rounded-26 bg-surface p-4">
+    <section id="notifications" className="rounded-16 border-hair border-line bg-surface p-4">
       <PanelTitle>{t('feed.notifications')}</PanelTitle>
       {isLoading ? (
         <FeedSkeleton />
@@ -106,8 +106,8 @@ function Notifications() {
             const Icon = KIND_ICON[n.kind];
             return (
               <li key={n.id}>
-                <button type="button" className="-mx-1 flex w-[calc(100%+8px)] items-start gap-2.5 rounded-14 p-1.5 text-left hover:bg-bg-2" onClick={() => open(n)}>
-                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-12 ${n.kind === 'etl_failed' ? 'bg-status-danger-bg text-status-danger' : n.kind === 'subscription' ? 'bg-lime text-on-lime' : 'bg-bg-2 text-ink'}`}>
+                <button type="button" className="-mx-1 flex w-[calc(100%+8px)] items-start gap-2 rounded-8 p-1 text-left hover:bg-ink-4" onClick={() => open(n)}>
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-8 text-ink ${n.kind === 'etl_failed' ? 'bg-status-danger-bg' : n.kind === 'subscription' ? 'bg-accent-indigo' : 'bg-accent-blue'}`}>
                     <Icon size={14} strokeWidth={ICON.stroke} />
                   </span>
                   <span className="min-w-0">
@@ -131,7 +131,7 @@ function Activities() {
   const items = q.data ?? [];
 
   return (
-    <section className="rounded-26 bg-surface p-4">
+    <section className="rounded-16 border-hair border-line bg-surface p-4">
       <PanelTitle>{t('feed.activities')}</PanelTitle>
       {q.isLoading ? (
         <FeedSkeleton />
@@ -142,8 +142,8 @@ function Activities() {
           {items.map((a, i) => (
             <li key={a.callId} className="relative">
               {/* timeline line between avatars, as in the template */}
-              {i < items.length - 1 && <span className="absolute left-[15px] top-10 h-[calc(100%-36px)] w-px bg-ink-10" aria-hidden />}
-              <button type="button" className="-mx-1 flex w-[calc(100%+8px)] items-start gap-2.5 rounded-14 p-1.5 text-left hover:bg-bg-2" onClick={() => showLead(a.leadId)}>
+              {i < items.length - 1 && <span className="absolute left-[15px] top-9 h-[calc(100%-28px)] w-px bg-ink-10" aria-hidden />}
+              <button type="button" className="-mx-1 flex w-[calc(100%+8px)] items-start gap-2 rounded-8 p-1 text-left hover:bg-ink-4" onClick={() => showLead(a.leadId)}>
                 <Avatar name={a.agentName} size="sm" />
                 <span className="min-w-0">
                   <span className="line-clamp-2 block text-label leading-snug">
@@ -170,7 +170,7 @@ function Team() {
   const agents = q.data?.agents ?? [];
 
   return (
-    <section className="rounded-26 bg-surface p-4">
+    <section className="rounded-16 border-hair border-line bg-surface p-4">
       <PanelTitle>{t('feed.team')}</PanelTitle>
       {q.isLoading ? (
         <FeedSkeleton />

@@ -61,7 +61,7 @@ export function LeadStatusText({ status }: { status: LeadStatus }) {
 }
 
 /**
- * Table toolbar: filter button (opens the filter row), sort menu,
+ * Table toolbar (Order List style): filter button (opens the filter row), sort menu,
  * an optional slot for bulk actions, and the search box on the right.
  */
 export default function LeadFilters({
@@ -90,13 +90,13 @@ export default function LeadFilters({
 
   return (
     <div className="flex shrink-0 flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={`icon-btn relative size-9 ${open ? 'bg-hover' : 'bg-bg-2'}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t('table.filters')} title={t('table.filters')}>
+      <div className="flex flex-wrap items-center gap-1 rounded-8 bg-bg-2 p-1.5">
+        <button type="button" className={`icon-btn relative ${open ? 'bg-ink-4' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t('table.filters')} title={t('table.filters')}>
           <ListFilter size={ICON.sm} strokeWidth={ICON.stroke} />
-          {active > 0 && <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-80 bg-lime text-[10px] font-semibold text-on-lime">{active}</span>}
+          {active > 0 && <span className="absolute -right-0.5 -top-0.5 flex size-3.5 items-center justify-center rounded-80 bg-ink text-[9px] text-on-ink">{active}</span>}
         </button>
         {sort && onSort && (
-          <Popover label={t('table.sort')} trigger={<ArrowUpDown size={ICON.sm} strokeWidth={ICON.stroke} />} align="start" className="icon-btn size-9 bg-bg-2">
+          <Popover label={t('table.sort')} trigger={<ArrowUpDown size={ICON.sm} strokeWidth={ICON.stroke} />} align="start">
             {(close) =>
               sorts.map((s) => (
                 <button
@@ -118,7 +118,7 @@ export default function LeadFilters({
           </Popover>
         )}
         {actions && <div className="ml-2 flex items-center gap-2 border-l-hair border-ink-10 pl-3">{actions}</div>}
-        <label className="ml-auto flex h-9 items-center gap-2 rounded-80 border-hair border-line bg-field px-3.5 text-ink-40 focus-within:border-accent">
+        <label className="ml-auto flex h-7 items-center gap-1.5 rounded-8 border-hair border-ink-10 bg-frame px-2 text-ink-40 focus-within:border-ink-40">
           <Search size={14} strokeWidth={ICON.stroke} />
           <input
             className="w-40 bg-transparent text-xs text-ink outline-none placeholder:text-ink-20"
@@ -131,7 +131,7 @@ export default function LeadFilters({
       </div>
 
       {open && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 px-1.5">
           {showStatus && (
             <select className="select" value={value.status ?? ''} onChange={(e) => set({ status: (e.target.value || undefined) as LeadStatus | undefined })} aria-label={t('columns.status')}>
               <option value="">{t('monitor.allStatuses')}</option>
@@ -165,10 +165,10 @@ export default function LeadFilters({
               </option>
             ))}
           </select>
-          <input type="number" min={0} max={100} className="select w-32" placeholder={t('queue.minScore')} aria-label={t('queue.minScore')} value={value.minPct ?? ''} onChange={(e) => set({ minPct: e.target.value })} />
-          <input type="number" min={0} max={100} className="select w-32" placeholder={t('queue.maxScore')} aria-label={t('queue.maxScore')} value={value.maxPct ?? ''} onChange={(e) => set({ maxPct: e.target.value })} />
+          <input type="number" min={0} max={100} className="select w-24" placeholder={t('queue.minScore')} aria-label={t('queue.minScore')} value={value.minPct ?? ''} onChange={(e) => set({ minPct: e.target.value })} />
+          <input type="number" min={0} max={100} className="select w-24" placeholder={t('queue.maxScore')} aria-label={t('queue.maxScore')} value={value.maxPct ?? ''} onChange={(e) => set({ maxPct: e.target.value })} />
           {active > 0 && (
-            <button type="button" className="btn-ghost h-9 px-3 text-xs" onClick={() => onChange({ search: value.search })}>
+            <button type="button" className="btn-ghost h-7 px-2 text-xs" onClick={() => onChange({ search: value.search })}>
               <RotateCcw size={14} strokeWidth={ICON.stroke} /> {t('filters.reset')}
             </button>
           )}

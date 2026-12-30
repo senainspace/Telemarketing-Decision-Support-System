@@ -35,25 +35,32 @@ export const initials = (name: string) =>
 
 type Tone = 'success' | 'danger' | 'info' | 'warning' | 'purple' | 'neutral';
 
-const TONE: Record<Tone, string> = {
-  success: 'border-status-success/45 text-status-success',
-  danger: 'border-status-danger/45 text-status-danger',
-  info: 'border-status-info/45 text-status-info',
-  warning: 'border-status-warning/45 text-status-warning',
-  purple: 'border-status-purple/45 text-status-purple',
-  neutral: 'border-line text-ink-40',
+const TONE_TEXT: Record<Tone, string> = {
+  success: 'text-status-success',
+  danger: 'text-status-danger',
+  info: 'text-status-info',
+  warning: 'text-status-warning',
+  purple: 'text-status-purple',
+  neutral: 'text-ink-40',
 };
 
-/** Status as an outlined pill. */
+/** Status as a small colored dot + text (Order List status column). */
 export function StatusLabel({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={`badge ${TONE[tone]}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs ${TONE_TEXT[tone]}`}>
+      <span className="size-1.5 rounded-80 bg-current" aria-hidden />
+      {children}
+    </span>
+  );
 }
 
-/** Round avatar with initials. */
+/** Round avatar with initials; the color is picked from the chart palette by name. */
+const AVATAR_BG = ['bg-chart-blue/25', 'bg-chart-purple/25', 'bg-chart-teal/25', 'bg-chart-green/25'];
 export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
+  const color = AVATAR_BG[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AVATAR_BG.length];
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-80 bg-bg-2 font-semibold text-accent ${size === 'sm' ? 'size-7 text-[11px]' : 'size-8 text-xs'}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-80 font-semibold text-ink ring-1 ring-inset ring-ink-10 ${color} ${size === 'sm' ? 'size-6 text-[10px]' : 'size-8 text-xs'}`}
       aria-hidden
     >
       {initials(name)}
@@ -66,47 +73,47 @@ export function Page({ children, fill = false }: { children: ReactNode; fill?: b
   return <div className={`flex flex-col gap-section ${fill ? 'h-full min-h-[560px]' : ''}`}>{children}</div>;
 }
 
-/** Page title row (28px medium) with optional controls. */
+/** Page title row (14px semibold) with optional controls. */
 export function PageTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="-mb-1 flex min-h-7 shrink-0 flex-wrap items-center justify-between gap-2">
-      <h1 className="text-2xl font-medium">{children}</h1>
+      <h1 className="text-sm font-semibold">{children}</h1>
       {right}
     </div>
   );
 }
 
 /**
- * KPI card: label on top, number with the trend (or a hint) next to it. `value` undefined shows a skeleton.
- * `highlight` gives the lime fill; use it for the most important number, once per page.
+ * KPI card: light blue / light lilac fill in both themes, label on top,
+ * number with the trend (or a hint) next to it. `value` undefined shows a skeleton.
  */
 export function KpiCard({
   label,
   value,
   trend,
   hint,
-  highlight = false,
+  variant = 'blue',
 }: {
   label: string;
   value: ReactNode | undefined;
   trend?: number | null;
   hint?: ReactNode;
-  highlight?: boolean;
+  variant?: 'blue' | 'indigo';
 }) {
   const hasTrend = trend !== undefined && trend !== null;
   const Icon = hasTrend && trend < 0 ? ArrowDownRight : ArrowUpRight;
   return (
-    <div className={`flex h-kpi min-w-0 flex-col justify-between rounded-26 p-card ${highlight ? 'bg-lime text-on-lime' : 'bg-surface'}`}>
-      <p className={`truncate text-xs font-medium ${highlight ? 'text-on-lime/75' : 'text-ink-40'}`}>{label}</p>
+    <div className={`flex h-kpi min-w-0 flex-col justify-between rounded-16 border-hair border-line p-card ${variant === 'blue' ? 'bg-accent-blue' : 'bg-accent-indigo'}`}>
+      <p className="truncate text-label font-semibold text-ink-80">{label}</p>
       <div className="flex items-center justify-between gap-2">
-        {value === undefined ? <span className="skeleton h-6 w-16" /> : <p className="truncate text-kpi font-medium tabular-nums">{value}</p>}
+        {value === undefined ? <span className="skeleton h-6 w-16" /> : <p className="truncate text-kpi font-semibold tabular-nums">{value}</p>}
         {hasTrend ? (
-          <span className={`flex shrink-0 items-center gap-1 text-xs font-semibold tabular-nums ${highlight ? '' : trend < 0 ? 'text-status-danger' : 'text-status-success'}`}>
+          <span className={`flex shrink-0 items-center gap-1 text-xs font-semibold tabular-nums ${trend < 0 ? 'text-status-danger' : 'text-status-success'}`}>
             {fmtTrend(trend)}
             <Icon size={14} strokeWidth={ICON.stroke} />
           </span>
         ) : (
-          hint && <span className={`truncate text-xs ${highlight ? 'text-on-lime/75' : 'text-ink-40'}`}>{hint}</span>
+          hint && <span className="truncate text-xs text-ink-40">{hint}</span>
         )}
       </div>
     </div>
@@ -120,7 +127,7 @@ export function KpiRow({ children, cols }: { children: ReactNode; cols?: 2 }) {
   );
 }
 
-/** Card (26px radius, 22px padding, no border or shadow). `fill` lets it take the remaining height; its table scrolls inside. */
+/** Card (16px radius, 20px padding, no shadow). `fill` lets it take the remaining height; its table scrolls inside. */
 export function Card({
   title,
   right,
@@ -142,11 +149,11 @@ export function Card({
   );
 }
 
-/** Card title: 17px semibold with optional controls on the right. */
+/** Card title: 14px semibold with optional controls on the right. */
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="flex min-h-6 shrink-0 flex-wrap items-center justify-between gap-2">
-      <h2 className="text-title font-semibold">{children}</h2>
+      <h2 className="text-sm font-semibold">{children}</h2>
       {right}
     </div>
   );
@@ -163,12 +170,13 @@ export function PanelTitle({ children, right }: { children: ReactNode; right?: R
 }
 
 /** Legend entry: a dot (bars, donut) or a short solid / dashed line (line charts). */
-export function LegendItem({ color, label, shape = 'dot', dash }: { color: string; label: ReactNode; shape?: 'dot' | 'line'; dash?: string }) {
+export function LegendItem({ color, label, shape = 'dot', dashed = false }: { color: string; label: ReactNode; shape?: 'dot' | 'line'; dashed?: boolean }) {
+  const line = shape === 'line' || dashed;
   return (
     <span className="inline-flex items-center gap-1.5 text-xs text-ink-80">
-      {shape === 'line' ? (
-        <svg width="24" height="6" aria-hidden className="shrink-0">
-          <line x1="1" y1="3" x2="23" y2="3" stroke={color} strokeWidth="2" strokeLinecap="round" strokeDasharray={dash} />
+      {line ? (
+        <svg width="18" height="6" aria-hidden className="shrink-0">
+          <line x1="1" y1="3" x2="17" y2="3" stroke={color} strokeWidth="2" strokeLinecap="round" strokeDasharray={dashed ? '3 3' : undefined} />
         </svg>
       ) : (
         <span className="inline-block size-2 shrink-0 rounded-80" style={{ background: color }} />
@@ -178,10 +186,10 @@ export function LegendItem({ color, label, shape = 'dot', dash }: { color: strin
   );
 }
 
-/** Filter toolbar: a pill-shaped strip on the page, or a tinted one inside a card. */
+/** Filter toolbar (tinted strip, as in the Order List). */
 export function Toolbar({ children, onPage = false }: { children: ReactNode; onPage?: boolean }) {
   return (
-    <div className={`flex shrink-0 flex-wrap items-center gap-2 rounded-26 p-2 ${onPage ? 'bg-surface pr-4' : 'bg-bg-2'}`}>{children}</div>
+    <div className={`flex shrink-0 flex-wrap items-center gap-2 p-1.5 ${onPage ? 'rounded-12 border-hair border-line bg-surface px-2' : 'rounded-8 bg-bg-2'}`}>{children}</div>
   );
 }
 
@@ -192,7 +200,7 @@ export function Toolbar({ children, onPage = false }: { children: ReactNode; onP
 export type Column = string | { label: ReactNode; num?: boolean; width?: string };
 
 /**
- * Table: 42px rows, sticky header, hover highlight. `headBg` matches the header to the box the table is in.
+ * Table: 40px rows, 13px cells, sticky 12px header, hover highlight.
  * `scroll` makes it fill its card and scroll inside; a max-height in `className` gives a fixed-height table.
  * `selection` adds the header checkbox (rows add <CheckCell />).
  */
@@ -201,14 +209,12 @@ export function Table({
   children,
   scroll = false,
   className = '',
-  headBg = 'bg-surface',
   selection,
 }: {
   head: Column[];
   children: ReactNode;
   scroll?: boolean;
   className?: string;
-  headBg?: string;
   selection?: { all: boolean; some: boolean; toggleAll: () => void };
 }) {
   return (
@@ -217,7 +223,7 @@ export function Table({
         <thead>
           <tr>
             {selection && (
-              <th className={`sticky top-0 z-[1] h-9 w-8 border-b border-ink-10 pl-1 ${headBg}`}>
+              <th className="sticky top-0 z-[1] h-9 w-8 border-b border-ink-10 bg-surface pl-1">
                 <Checkbox checked={selection.all} indeterminate={!selection.all && selection.some} onChange={selection.toggleAll} label="Select all" />
               </th>
             )}
@@ -227,7 +233,7 @@ export function Table({
                 <th
                   key={i}
                   style={c.width ? { width: c.width } : undefined}
-                  className={`sticky top-0 z-[1] h-9 whitespace-nowrap border-b border-ink-10 px-3 text-xs font-regular text-ink-40 first:pl-1 ${headBg} ${c.num ? 'text-right' : ''}`}
+                  className={`sticky top-0 z-[1] h-9 whitespace-nowrap border-b border-ink-10 bg-surface px-3 text-xs font-regular text-ink-40 first:pl-1 ${c.num ? 'text-right' : ''}`}
                 >
                   {c.label}
                 </th>
@@ -248,7 +254,7 @@ export const numCell = `${cellClass} text-right tabular-nums`;
 export const rowClass = (opts: { selected?: boolean; clickable?: boolean } = {}) =>
   `group transition-colors ${opts.selected ? 'bg-ink-4' : 'hover:bg-surface-3'} ${opts.clickable ? 'cursor-pointer' : ''}`;
 
-/** Square checkbox (lime when checked). */
+/** Square checkbox (black when checked, as in the template). */
 export function Checkbox({ checked, indeterminate = false, onChange, label }: { checked: boolean; indeterminate?: boolean; onChange: () => void; label: string }) {
   const on = checked || indeterminate;
   return (
@@ -261,7 +267,7 @@ export function Checkbox({ checked, indeterminate = false, onChange, label }: { 
         e.stopPropagation();
         onChange();
       }}
-      className={`flex size-4 items-center justify-center rounded-4 border-hair transition-colors ${on ? 'border-accent bg-lime text-on-lime' : 'border-ink-20 bg-field hover:border-ink-40'}`}
+      className={`flex size-4 items-center justify-center rounded-4 border-hair transition-colors ${on ? 'border-ink bg-ink text-on-ink' : 'border-ink-20 bg-field hover:border-ink-40'}`}
     >
       {checked ? <Check size={12} strokeWidth={2.5} /> : indeterminate ? <Minus size={12} strokeWidth={2.5} /> : null}
     </button>
@@ -319,10 +325,10 @@ export function Pagination({ page, pageCount, setPage }: { page: number; pageCou
     if (p === 1 || p === pageCount || Math.abs(p - page) <= 1) pages.push(p);
     else if (pages[pages.length - 1] !== '…') pages.push('…');
   }
-  const btn = 'flex h-8 min-w-8 items-center justify-center rounded-80 px-2 text-xs tabular-nums transition-colors';
+  const btn = 'flex h-7 min-w-7 items-center justify-center rounded-8 px-2 text-xs tabular-nums transition-colors';
   return (
     <nav className="flex shrink-0 items-center justify-end gap-1" aria-label="Pagination">
-      <button type="button" className={`${btn} hover:bg-hover disabled:opacity-30`} onClick={() => setPage(page - 1)} disabled={page === 1} aria-label="Previous page">
+      <button type="button" className={`${btn} hover:bg-ink-4 disabled:opacity-30`} onClick={() => setPage(page - 1)} disabled={page === 1} aria-label="Previous page">
         <ChevronLeft size={14} strokeWidth={ICON.stroke} />
       </button>
       {pages.map((p, i) =>
@@ -331,12 +337,12 @@ export function Pagination({ page, pageCount, setPage }: { page: number; pageCou
             …
           </span>
         ) : (
-          <button key={p} type="button" className={`${btn} ${p === page ? 'bg-lime font-semibold text-on-lime' : 'hover:bg-hover'}`} onClick={() => setPage(p)} aria-current={p === page ? 'page' : undefined}>
+          <button key={p} type="button" className={`${btn} ${p === page ? 'bg-ink-4 font-semibold' : 'hover:bg-ink-4'}`} onClick={() => setPage(p)} aria-current={p === page ? 'page' : undefined}>
             {p}
           </button>
         ),
       )}
-      <button type="button" className={`${btn} hover:bg-hover disabled:opacity-30`} onClick={() => setPage(page + 1)} disabled={page === pageCount} aria-label="Next page">
+      <button type="button" className={`${btn} hover:bg-ink-4 disabled:opacity-30`} onClick={() => setPage(page + 1)} disabled={page === pageCount} aria-label="Next page">
         <ChevronRight size={14} strokeWidth={ICON.stroke} />
       </button>
     </nav>
@@ -446,7 +452,7 @@ export function Popover({
 /** "…" menu at the end of a table row. */
 export function RowMenu({ items }: { items: { label: string; icon?: LucideIcon; onClick: () => void; disabled?: boolean }[] }) {
   return (
-    <Popover label="Row actions" trigger={<MoreHorizontal size={ICON.sm} strokeWidth={ICON.stroke} />} className="icon-btn text-ink-40 group-hover:text-ink">
+    <Popover label="Row actions" trigger={<MoreHorizontal size={ICON.sm} strokeWidth={ICON.stroke} />} className="icon-btn text-ink-40 opacity-60 group-hover:opacity-100">
       {(close) =>
         items.map(({ label, icon: Icon, onClick, disabled }) => (
           <button
@@ -529,14 +535,14 @@ export function TableSkeleton({ rows = 6, cols = 5 }: { rows?: number; cols?: nu
 
 /** Placeholder for a chart or text block. */
 export function BlockSkeleton({ height = 160 }: { height?: number }) {
-  return <span className="skeleton block w-full rounded-18" style={{ height }} aria-hidden />;
+  return <span className="skeleton block w-full rounded-12" style={{ height }} aria-hidden />;
 }
 
 export function ScoreBar({ score, threshold, label }: { score: number; threshold?: number; label?: string }) {
   return (
-    <div className="relative h-1.5 w-full rounded-80 bg-ink-10">
-      <div className="absolute inset-y-0 left-0 rounded-80 bg-chart-1" style={{ width: `${score * 100}%` }} />
-      {threshold !== undefined && <div className="absolute -top-[3px] h-3 w-0.5 rounded-80 bg-ink" style={{ left: `${threshold * 100}%` }} title={label} />}
+    <div className="relative h-1 w-full rounded-80 bg-ink-10">
+      <div className="absolute inset-y-0 left-0 rounded-80 bg-ink" style={{ width: `${score * 100}%` }} />
+      {threshold !== undefined && <div className="absolute -top-0.5 h-2 w-px bg-ink-40" style={{ left: `${threshold * 100}%` }} title={label} />}
     </div>
   );
 }
@@ -560,7 +566,7 @@ export function ScoreCell({ score, threshold }: { score: number; threshold?: num
 export function BarList({
   items,
   format,
-  color = 'bg-chart-1',
+  color = 'bg-chart-blue',
 }: {
   items: { key: string; label: ReactNode; value: number; detail?: string }[];
   format: (v: number) => string;
@@ -575,7 +581,7 @@ export function BarList({
             <span className="truncate text-label capitalize">{i.label}</span>
             <span className="text-label font-semibold tabular-nums">{format(i.value)}</span>
           </span>
-          <span className="h-1.5 w-full rounded-80 bg-ink-10" aria-hidden>
+          <span className="h-1.5 w-full rounded-80 bg-ink-4" aria-hidden>
             <span className={`block h-full rounded-80 ${color}`} style={{ width: `${Math.max((i.value / max) * 100, 2)}%` }} />
           </span>
           {i.detail && <span className="text-xs text-ink-40">{i.detail}</span>}
@@ -603,7 +609,7 @@ export function QueryError({ error, onRetry }: { error: unknown; onRetry: () => 
       <AlertTriangle size={22} strokeWidth={ICON.stroke} className="text-status-danger" />
       <p className="text-label font-semibold">{t('app.loadError')}</p>
       <p className="max-w-md text-xs text-ink-40">{error instanceof Error ? error.message : t('app.unexpectedError')}</p>
-      <button type="button" className="btn-outline mt-1 h-8 text-xs" onClick={onRetry}>
+      <button type="button" className="btn-outline mt-1 h-7 text-xs" onClick={onRetry}>
         <RotateCw size={14} strokeWidth={ICON.stroke} /> {t('app.retry')}
       </button>
     </div>
@@ -613,16 +619,16 @@ export function QueryError({ error, onRetry }: { error: unknown; onRetry: () => 
 export function ErrorNote({ error }: { error: unknown }) {
   const { t } = useTranslation();
   return (
-    <p className="rounded-14 bg-status-danger-bg px-3 py-2 text-xs text-status-danger" role="alert">
+    <p className="rounded-8 bg-status-danger-bg px-3 py-2 text-xs text-status-danger" role="alert">
       {error instanceof Error ? error.message : t('app.unexpectedError')}
     </p>
   );
 }
 
-/** Tabs as chips: the active one is lime. */
+/** Tabs: the active one is dark with an underline, the others grey. */
 export function TextTabs<T extends string>({ value, options, onChange, size = 'md' }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; size?: 'sm' | 'md' }) {
   return (
-    <div className={`flex flex-wrap items-center ${size === 'sm' ? 'gap-1' : 'gap-2'}`} role="tablist">
+    <div className={`flex flex-wrap items-center ${size === 'sm' ? 'gap-3' : 'gap-4'}`} role="tablist">
       {options.map((o) => (
         <button
           key={o.value}
@@ -630,8 +636,8 @@ export function TextTabs<T extends string>({ value, options, onChange, size = 'm
           role="tab"
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`rounded-80 tracking-normal transition-colors ${size === 'sm' ? 'h-8 px-3 text-xs' : 'h-9 px-4 text-label'} ${
-            value === o.value ? 'bg-lime font-semibold text-on-lime' : 'bg-bg-2 font-medium text-ink-80 hover:bg-hover'
+          className={`-mb-px border-b-2 pb-1 font-regular transition-colors ${size === 'sm' ? 'text-xs' : 'text-label'} ${
+            value === o.value ? 'border-ink font-semibold text-ink' : 'border-transparent text-ink-40 hover:text-ink'
           }`}
         >
           {o.label}
@@ -644,14 +650,14 @@ export function TextTabs<T extends string>({ value, options, onChange, size = 'm
 /** Small segmented control used for filters and periods. */
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex gap-0.5 rounded-80 bg-bg-2 p-1" role="tablist">
+    <div className="flex gap-0.5 rounded-8 bg-ink-4 p-0.5" role="tablist">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           role="tab"
           onClick={() => onChange(o.value)}
-          className={`h-7 whitespace-nowrap rounded-80 px-3 text-xs transition-colors ${value === o.value ? 'bg-lime font-semibold text-on-lime' : 'text-ink-40 hover:text-ink'}`}
+          className={`h-6 rounded-8 px-2.5 text-xs transition-colors ${value === o.value ? 'bg-surface font-semibold text-ink shadow-sm' : 'text-ink-40 hover:text-ink'}`}
           aria-selected={value === o.value}
         >
           {o.label}

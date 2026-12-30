@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'theme';
 
-/** Saved choice, otherwise dark. index.html applies the same rule before React starts. */
+/** Saved choice, otherwise the system theme. index.html applies the same rule before React starts. */
 function initialTheme(): Theme {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -11,7 +11,7 @@ function initialTheme(): Theme {
   } catch {
     /* storage unavailable */
   }
-  return 'dark';
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void } | null>(null);

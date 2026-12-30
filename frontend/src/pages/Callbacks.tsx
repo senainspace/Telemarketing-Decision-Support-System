@@ -78,9 +78,9 @@ export default function Callbacks() {
   return (
     <Page>
       <KpiRow>
-        <KpiCard label={t('callbacks.open')} value={list.data ? all.length : undefined} />
-        <KpiCard label={t('callbacks.overdue')} highlight value={list.data ? due : undefined} />
-        <KpiCard label={t('callbacks.scheduled')} value={list.data ? all.length - due : undefined} />
+        <KpiCard label={t('callbacks.open')} value={list.data ? all.length : undefined} variant="blue" />
+        <KpiCard label={t('callbacks.overdue')} value={list.data ? due : undefined} variant="indigo" />
+        <KpiCard label={t('callbacks.scheduled')} value={list.data ? all.length - due : undefined} variant="blue" />
       </KpiRow>
 
       <Card title={t('callbacks.title')} right={<span className="text-xs text-ink-40">{t('callbacks.hint')}</span>}>
@@ -94,7 +94,7 @@ export default function Callbacks() {
             selection.count > 0 && (
               <>
                 <span className="text-xs tabular-nums">{t('table.selected', { count: selection.count })}</span>
-                <button type="button" className="btn-ghost h-8 px-3 text-xs" onClick={selection.clear}>
+                <button type="button" className="btn-ghost h-7 px-2 text-xs" onClick={selection.clear}>
                   {t('table.clear')}
                 </button>
               </>
@@ -128,7 +128,7 @@ export default function Callbacks() {
                     {overdue ? <StatusLabel tone="danger">{t('callbacks.statusOverdue')}</StatusLabel> : <StatusLabel tone="warning">{t('callbacks.statusScheduled')}</StatusLabel>}
                   </td>
                   <td className={`${cellClass} text-right`} onClick={(e) => e.stopPropagation()}>
-                    <button type="button" className="btn-primary h-8 px-3 text-xs" onClick={() => claim.mutate(c.leadId)} disabled={claim.isPending}>
+                    <button type="button" className="btn-primary h-7" onClick={() => claim.mutate(c.leadId)} disabled={claim.isPending}>
                       <PhoneOutgoing size={14} strokeWidth={ICON.stroke} /> {t('callbacks.callNow')}
                     </button>
                   </td>

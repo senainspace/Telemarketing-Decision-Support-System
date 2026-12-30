@@ -85,10 +85,10 @@ export default function TeamPerformance() {
       )}
 
       <KpiRow>
-        <KpiCard label={t('team.calls')} value={total ? fmtNum(total.calls) : undefined} />
-        <KpiCard label={t('team.sales')} value={total ? fmtNum(total.sales) : undefined} />
-        <KpiCard label={t('team.conversion')} highlight value={total ? fmtPct(total.conversionRate, 1) : undefined} />
-        <KpiCard label={t('team.callbacks')} value={total ? fmtNum(total.callbacks) : undefined} hint={total && t('team.noAnswerRate', { value: fmtPct(total.noAnswerRate, 1) })} />
+        <KpiCard label={t('team.calls')} value={total ? fmtNum(total.calls) : undefined} variant="blue" />
+        <KpiCard label={t('team.sales')} value={total ? fmtNum(total.sales) : undefined} variant="indigo" />
+        <KpiCard label={t('team.conversion')} value={total ? fmtPct(total.conversionRate, 1) : undefined} variant="blue" />
+        <KpiCard label={t('team.callbacks')} value={total ? fmtNum(total.callbacks) : undefined} hint={total && t('team.noAnswerRate', { value: fmtPct(total.noAnswerRate, 1) })} variant="indigo" />
       </KpiRow>
 
       <div className="grid gap-gap lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -128,7 +128,7 @@ export default function TeamPerformance() {
             <p className="py-10 text-center text-xs text-ink-40">{t('app.noCallsYet')}</p>
           ) : (
           <SimpleBarChart
-            emphasizeMax
+            colorful
             data={members.filter((m) => m.calls > 0).map((m) => ({ key: String(m.agentId), label: m.name.split(' ')[0], value: m.conversionRate, detail: t('me.callsCount', { count: m.calls }) }))}
             valueLabel={t('team.conversion')}
             format={(v) => fmtPct(v)}

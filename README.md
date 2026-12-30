@@ -11,8 +11,6 @@ Data warehouse, BI and web application project on the [UCI Bank Marketing](https
 |---|---|
 | ![Overview with yearly conversion](docs/screenshots/overview.webp) | ![Queue monitor for managers](docs/screenshots/queue-monitor.webp) |
 
-![BI Assistant: a question in plain language, the answer and the SQL behind it](docs/screenshots/bi-assistant.webp)
-
 People in the screenshots are made-up demo users.
 
 The warehouse feeds three things: Tableau dashboards for analysis, a **Call Center Assistant** that hands agents the next lead to call (with the recommended channel and a stop rule), and manager tools: a **BI Assistant** that answers plain-language questions with SQL, live reports and a queue monitor. Outcomes logged by agents flow back into the warehouse through an incremental ETL, so the loop closes:
@@ -77,7 +75,7 @@ React 18, ASP.NET Core 8 and PostgreSQL, with separate screens for each role.
 - **Agents** ask for the next lead and get the customer most likely to buy, with the purchase probability, the five factors behind it, the recommended channel and a warning after too many calls. Two agents never get the same lead.
 - **Managers** follow the queue, the team and the campaign live, and ask the **BI Assistant** questions in plain language. A language model turns the question into SQL, which is checked and run with read-only access.
 - **Admins** run the data pipeline and see its history and quality checks.
-- An **MCP server** lets AI assistants such as Claude query the warehouse through the same checks: only validated, read-only SQL on an allowed list of tables and functions.
+- An **MCP server** lets AI assistants query the warehouse through the same checks: only validated, read-only SQL on an allowed list of tables and functions.
 
 ## Key findings
 

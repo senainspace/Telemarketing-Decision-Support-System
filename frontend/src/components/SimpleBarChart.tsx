@@ -2,21 +2,21 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
 
 // Chart colors come from the theme variables in index.css, so charts follow light / dark mode.
 const css = (name: string) => `rgb(var(--chart-${name}))`;
-/** Fixed series order: lime for the main series, then neutral greys from strong to faint. */
-export const PALETTE = [css('1'), css('2'), css('3'), css('4'), css('5')];
-/** Line charts: the first series is solid, the others have their own dash, so the greys are easy to tell apart. */
-export const SERIES = PALETTE.slice(0, 4);
-export const DASHES = [undefined, '6 4', '2 4', '10 4 2 4'];
+/** Fixed series order: blue, purple, teal, green, gray. All five are visible on both backgrounds. */
+export const PALETTE = [css('blue'), css('purple'), css('teal'), css('green'), css('gray')];
+/** Line charts: the first series is solid, the others dashed. */
+export const SERIES = [css('blue'), css('purple'), css('teal'), css('green')];
 export const AXIS = { fontSize: 12, fill: 'rgb(var(--muted))' };
-export const GRID = 'rgb(var(--text) / 0.08)';
+export const GRID = 'rgb(var(--border))';
 export const tooltipProps = {
   cursor: { fill: 'rgb(var(--text) / 0.04)' },
   contentStyle: {
-    borderRadius: 14,
+    borderRadius: 8,
     border: '1px solid rgb(var(--border))',
-    background: 'rgb(var(--surface-2))',
+    background: 'rgb(var(--surface))',
     fontSize: 12,
-    padding: '8px 12px',
+    boxShadow: '0 4px 16px rgb(0 0 0 / 0.12)',
+    padding: '6px 10px',
   },
   labelStyle: { color: 'rgb(var(--text))', marginBottom: 2, fontWeight: 600 },
   itemStyle: { color: 'rgb(var(--text) / 0.8)', padding: 0 },
@@ -31,8 +31,8 @@ export interface BarDatum {
 }
 
 /**
- * Single-series bar chart with rounded bars. `emphasizeMax` keeps lime for the largest bar
- * and draws the others grey; otherwise all are lime, and a highlighted bar keeps it while the others fade.
+ * Single-series bar chart with rounded bars. `colorful` gives every bar the next palette color
+ * (template "Traffic by Device"); otherwise one hue, and a highlighted bar keeps it while the others fade.
  */
 export default function SimpleBarChart({
   data,
@@ -41,7 +41,7 @@ export default function SimpleBarChart({
   axisFormat,
   onSelect,
   height = 220,
-  emphasizeMax = false,
+  colorful = false,
 }: {
   data: BarDatum[];
   valueLabel: string;
@@ -49,10 +49,9 @@ export default function SimpleBarChart({
   axisFormat?: (v: number) => string; // defaults to `format`
   onSelect?: (d: BarDatum) => void;
   height?: number;
-  emphasizeMax?: boolean;
+  colorful?: boolean;
 }) {
   const anyHighlight = data.some((d) => d.highlight);
-  const max = Math.max(...data.map((d) => d.value));
   return (
     <div style={{ height }} className="w-full" role="img" aria-label={valueLabel}>
       <ResponsiveContainer width="100%" height="100%">
@@ -67,13 +66,13 @@ export default function SimpleBarChart({
           <Bar
             dataKey="value"
             radius={[8, 8, 8, 8]}
-            maxBarSize={36}
+            maxBarSize={28}
             isAnimationActive={false}
             cursor={onSelect ? 'pointer' : undefined}
             onClick={(d: unknown) => onSelect?.(d as BarDatum)}
           >
-            {data.map((d) => (
-              <Cell key={d.key} fill={emphasizeMax && d.value < max ? PALETTE[3] : PALETTE[0]} fillOpacity={anyHighlight && !d.highlight ? 0.35 : 1} />
+            {data.map((d, i) => (
+              <Cell key={d.key} fill={colorful ? PALETTE[i % PALETTE.length] : PALETTE[0]} fillOpacity={anyHighlight && !d.highlight ? 0.35 : 1} />
             ))}
           </Bar>
         </BarChart>
